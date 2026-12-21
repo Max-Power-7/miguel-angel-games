@@ -5,6 +5,8 @@
  * - `id`: nombre de su carpeta en `juegos/` del workspace (también se usa en la dirección, por ejemplo `#tank-sniper`);
  * - `color`: color de acento de su ficha (borde, botones y marca en la lista);
  * - `capturas`: imágenes de `img/juegos/<id>/`, la primera es la portada; salen de `npm run capturas`;
+ * - `entrada`: texto grande de la cortina al entrar a su mundo (por ejemplo «¡FUEGO!»).
+ * - `frases`: lo que dice Bit, el robot ayudante, en la vista del juego (sin inventar datos: todo sale del README).
  * - `descarga`: dirección del instalador o `null` mientras no haya una descarga pública.
  *
  * Los datos salieron del README de cada juego; al publicar una versión nueva, actualizar `version` y `destacados`.
@@ -16,6 +18,12 @@ window.JUEGOS = [
         genero: "Terror · Primera persona 3D",
         version: "0.28.6",
         color: "#e3c95a",
+        entrada: "▶ PLAY",
+        frases: [
+            "Shhh… ¿escuchas el zumbido de las luces?",
+            "Si ves a la Bacteria, ¡corre!",
+            "Aquí todo se ve como una cinta VHS vieja.",
+        ],
         resumen:
             "Caes a través del suelo y despiertas en los Backrooms: pasillos amarillos infinitos, el zumbido de las luces y la Bacteria buscándote. Todo se ve como una vieja cinta VHS.",
         destacados: [
@@ -40,6 +48,12 @@ window.JUEGOS = [
         genero: "Tanques · Francotirador 3D",
         version: "0.6.1",
         color: "#f29a4a",
+        entrada: "¡FUEGO!",
+        frases: [
+            "Apunta con la mira y espera el momento justo.",
+            "También puedes bajar con el tanque y pelear de cerca.",
+            "Ojo con los helicópteros.",
+        ],
         resumen:
             "Desde una loma sobre un valle enorme, apunta con la mira de tu tanque y destruye torres, casas con soldados, tanques y helicópteros. O baja con el tanque y pelea de cerca.",
         destacados: [
@@ -64,6 +78,12 @@ window.JUEGOS = [
         genero: "Shooter · Primera persona 3D",
         version: "0.40.1",
         color: "#ff7a2f",
+        entrada: "¡ALERTA, VIGÍA!",
+        frases: [
+            "Busca el núcleo naranja de las criaturas de chatarra.",
+            "Atúrdelas y jala la palanca de su núcleo.",
+            "Ciudad Bastión cuenta contigo.",
+        ],
         resumen:
             "Eres un Vigía y defiendes Ciudad Bastión de la Colmena Ferrosa: miles de criaturas de chatarra con un núcleo naranja. Atúrdelas y jala la palanca de su núcleo para destruirlas.",
         destacados: [
@@ -88,6 +108,12 @@ window.JUEGOS = [
         genero: "Peleas arcade 2D",
         version: "0.16.1",
         color: "#ff5468",
+        entrada: "¡PELEA!",
+        frases: [
+            "Siete luchadores, cada uno con su elemento.",
+            "¿Fuego, rayo o espada sagrada? ¡Elige!",
+            "Round 1… ¡ya!",
+        ],
         resumen:
             "Peleas de hombres de palitos con siete luchadores, cada uno con su elemento: fuego, rayo, sombra, hielo, veneno, cuchillas y espada sagrada.",
         destacados: [
@@ -113,6 +139,12 @@ window.JUEGOS = [
         genero: "Estrategia arcade 2D",
         version: "0.11.1",
         color: "#ffc23d",
+        entrada: "¡A LA CARGA!",
+        frases: [
+            "Mina oro para invocar más guerreros.",
+            "Defiende tu castillo… ¡y derriba el del rival!",
+            "Todo pasa en un solo carril.",
+        ],
         resumen:
             "Mina oro, invoca guerreros con armadura y defiende tu castillo mientras intentas destruir el del rival. Todo pasa en un solo carril.",
         destacados: [
@@ -137,6 +169,12 @@ window.JUEGOS = [
         genero: "Fútbol de arena · Tercera persona 3D",
         version: "0.3.2",
         color: "#5ef08f",
+        entrada: "¡PITAZO INICIAL!",
+        frases: [
+            "La pelota rebota en las paredes: el partido casi nunca se detiene.",
+            "Cinco contra cinco contra bots.",
+            "¿Delantero o arquero?",
+        ],
         resumen:
             "Fútbol de arena en tercera persona: manejas a un solo futbolista con la cámara detrás del hombro en un 5 contra 5 contra bots. La cancha está cerrada por paredes donde la pelota rebota, así que el partido casi nunca se detiene.",
         destacados: [
@@ -161,6 +199,12 @@ window.JUEGOS = [
         genero: "Estrategia en tiempo real · 2D",
         version: "0.11.3",
         color: "#6fa8ff",
+        entrada: "¡QUE EMPIECE LA BATALLA!",
+        frases: [
+            "Cuatro razas, y cada una construye a su manera.",
+            "Junta oro, madera y piedra para levantar tu base.",
+            "Los héroes suben de nivel.",
+        ],
         resumen:
             "Estrategia de fantasía en tiempo real: elige entre cuatro razas, junta oro, madera y piedra, levanta tu base y arma un ejército con héroes para derribar la de tu rival. Cada raza construye a su manera.",
         destacados: [
@@ -189,6 +233,12 @@ window.JUEGOS = [
         genero: "Plataformas rítmicas · 2D",
         version: "0.1.2",
         color: "#3fe6ff",
+        entrada: "3… 2… 1… ¡PULSO!",
+        frases: [
+            "Salta al compás de la música.",
+            "Cambia a nave, bola, ovni u onda en pleno nivel.",
+            "Personaliza tu cubo antes de jugar.",
+        ],
         resumen:
             "Plataformas rítmicas de un solo botón: tu cubo corre solo y tienes que saltar pinchos, sierras y bloques al compás de la música. Cambia a nave, bola, ovni u onda en medio del nivel.",
         destacados: [

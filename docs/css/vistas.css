@@ -1,0 +1,2148 @@
+/*
+ * Los mundos de la web: el rincón (portada) y uno por juego, cada uno con su versión de día, tarde y noche.
+ *
+ * Cada mundo hace tres cosas:
+ * 1. Cambia las variables de estilos.css (colores, letras, bordes, botones) según html[data-vista].
+ * 2. Le da su textura a las cajas y su adorno propio (cinta, remaches, marcos dorados, mira de francotirador…).
+ * 3. Colorea y anima su escena de fondo (las clases e-* que dibuja js/escenas.js).
+ *
+ * Nota sobre las animaciones del SVG: los elementos que ya tienen el atributo transform se animan con las
+ * propiedades sueltas `translate`, `rotate` y `scale`, que se suman al atributo en vez de reemplazarlo.
+ */
+
+/* ======================================================================
+   Común a todos los mundos de juego
+   ====================================================================== */
+:root:not([data-vista="rincon"]) body {
+    background-image: none;
+}
+
+:root:not([data-vista="rincon"]) .caja::before {
+    display: none;
+}
+
+:root:not([data-vista="rincon"]) .vitrina,
+:root:not([data-vista="rincon"]) .ficha,
+:root:not([data-vista="rincon"]) .lista {
+    rotate: none;
+}
+
+/* Remaches en las esquinas (tanques, chatarra, madera dorada). */
+.con-remaches::after,
+:root[data-vista="tank-sniper"] .escenario > .caja::after,
+:root[data-vista="legiones-de-oro"] .escenario > .caja::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    pointer-events: none;
+    background:
+        radial-gradient(circle, var(--remache) 3px, transparent 4px) 0 0 / 12px 12px no-repeat,
+        radial-gradient(circle, var(--remache) 3px, transparent 4px) 100% 0 / 12px 12px no-repeat,
+        radial-gradient(circle, var(--remache) 3px, transparent 4px) 0 100% / 12px 12px no-repeat,
+        radial-gradient(circle, var(--remache) 3px, transparent 4px) 100% 100% / 12px 12px no-repeat;
+}
+
+/* ======================================================================
+   Rincón: el cuaderno de Miguel (dibujos de la escena)
+   ====================================================================== */
+.e-sol circle {
+    fill: #ffd23f;
+    stroke: var(--linea);
+    stroke-width: 4;
+}
+
+.e-sol line {
+    stroke: #ffb400;
+    stroke-width: 7;
+    stroke-linecap: round;
+}
+
+.e-sol {
+    transform-box: view-box;
+    transform-origin: 1440px 130px;
+    animation: girar 40s linear infinite;
+}
+
+:root[data-tema="tarde"] .e-sol {
+    translate: 0 90px;
+}
+
+:root[data-tema="tarde"] .e-sol circle {
+    fill: #ff8a3d;
+}
+
+.e-luna,
+.e-estrellas {
+    display: none;
+}
+
+:root[data-tema="noche"] .e-sol {
+    display: none;
+}
+
+:root[data-tema="noche"] .e-luna,
+:root[data-tema="noche"] .e-estrellas {
+    display: inline;
+}
+
+.e-luna path {
+    fill: #ffe9a8;
+    stroke: var(--linea);
+    stroke-width: 3;
+}
+
+.e-estrellas path {
+    fill: #ffe066;
+    animation: titilar 2.6s ease-in-out var(--d, 0s) infinite;
+}
+
+.e-garabato path,
+.e-control rect,
+.e-control path,
+.e-control circle,
+.e-cohete path,
+.e-cohete circle {
+    fill: none;
+    stroke: var(--linea);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.45;
+}
+
+.e-cohete .e-fuego {
+    stroke: #ff6b4a;
+    opacity: 0.8;
+    animation: titilar 0.4s steps(2) infinite;
+}
+
+.e-nota {
+    font-family: "Lilita One", sans-serif;
+    font-size: 64px;
+    fill: #ff6b4a;
+    opacity: 0.6;
+}
+
+.e-avion path {
+    fill: #ffffff;
+    stroke: var(--linea);
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+.e-avion {
+    animation: volar 22s linear infinite;
+}
+
+@keyframes volar {
+    0% {
+        translate: -200px 420px;
+        rotate: -6deg;
+    }
+    50% {
+        translate: 800px 240px;
+        rotate: 4deg;
+    }
+    100% {
+        translate: 1800px 120px;
+        rotate: -8deg;
+    }
+}
+
+@keyframes girar {
+    to {
+        rotate: 360deg;
+    }
+}
+
+@keyframes titilar {
+    50% {
+        opacity: 0.25;
+    }
+}
+
+/* ======================================================================
+   Nivel Cero: los Backrooms grabados en una cinta VHS
+   ====================================================================== */
+:root[data-vista="nivel-cero"] {
+    --fondo: #c8b25a;
+    --caja: #e6d78f;
+    --caja-2: #d9c773;
+    --tinta: #2e2810;
+    --suave: #5a5023;
+    --borde: #7d6b26;
+    --borde-ancho: 2px;
+    --radio: 2px;
+    --sombra: 0 10px 26px rgba(60, 50, 10, 0.35);
+    --resalte: #f4e79c;
+    --f-titulo: "VT323", monospace;
+    --f-texto: "VT323", monospace;
+    --tam-texto: 1.32rem;
+    --titulo-sombra: 2px 0 rgba(255, 0, 0, 0.35), -2px 0 rgba(0, 120, 255, 0.35);
+    --boton: #2e2810;
+    --boton-tinta: #f4e79c;
+    --boton-borde: #2e2810;
+    --boton-sombra: none;
+    --boton-radio: 0;
+    --vineta: "▶";
+    --globo: #f4e79c;
+    --globo-tinta: #2e2810;
+    --linea: #2e2810;
+    --color-navegador: #c8b25a;
+    color-scheme: light;
+}
+
+:root[data-vista="nivel-cero"][data-tema="tarde"] {
+    --fondo: #9b8636;
+    --caja: #cbb86d;
+    --caja-2: #bba75c;
+    --color-navegador: #9b8636;
+}
+
+:root[data-vista="nivel-cero"][data-tema="noche"] {
+    --fondo: #2c2711;
+    --caja: #4a4220;
+    --caja-2: #3a3418;
+    --tinta: #f0e3a0;
+    --suave: #b9ab6a;
+    --borde: #8c7b35;
+    --resalte: #5c5228;
+    --boton: #f0e3a0;
+    --boton-tinta: #2c2711;
+    --boton-borde: #f0e3a0;
+    --globo: #3a3418;
+    --globo-tinta: #f0e3a0;
+    --linea: #f0e3a0;
+    --color-navegador: #2c2711;
+    color-scheme: dark;
+}
+
+/* Papel tapiz mono-amarillo con manchas de humedad. */
+:root[data-vista="nivel-cero"] body {
+    background-image: radial-gradient(ellipse at 20% 30%, rgba(90, 70, 10, 0.18), transparent 40%),
+        radial-gradient(ellipse at 80% 70%, rgba(90, 70, 10, 0.15), transparent 35%),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 46px),
+        repeating-linear-gradient(90deg, transparent 0 21px, rgba(255, 255, 255, 0.07) 21px 25px, transparent 25px 46px);
+}
+
+:root[data-vista="nivel-cero"] .ficha__nombre {
+    letter-spacing: 0.04em;
+}
+
+:root[data-vista="nivel-cero"] .vitrina__imagen {
+    filter: saturate(0.85) contrast(1.05);
+}
+
+/* Líneas de la cinta, viñeta y un temblor leve. */
+:root[data-vista="nivel-cero"] .pantalla {
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0 1px, transparent 1px 3px),
+        radial-gradient(ellipse at center, transparent 55%, rgba(20, 15, 0, 0.45));
+    animation: temblor-vhs 5s steps(1) infinite;
+}
+
+@keyframes temblor-vhs {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+    92% {
+        translate: 0 2px;
+    }
+    94% {
+        translate: -2px -1px;
+    }
+}
+
+.vhs {
+    position: absolute;
+    inset: 0;
+    font-family: "VT323", monospace;
+    font-size: clamp(1.1rem, 2.4vw, 1.7rem);
+    color: #fff;
+    text-shadow:
+        2px 0 rgba(255, 0, 0, 0.6),
+        -2px 0 rgba(0, 140, 255, 0.6);
+    opacity: 0.85;
+}
+
+.vhs > span {
+    position: absolute;
+}
+
+.vhs__play {
+    left: 24px;
+    bottom: 16px;
+    animation: titilar 1.4s steps(2) infinite;
+}
+
+.vhs__sp {
+    left: 150px;
+    bottom: 16px;
+}
+
+.vhs__hora {
+    right: 24px;
+    bottom: 16px;
+}
+
+.e-junta {
+    stroke: rgba(0, 0, 0, 0.08);
+    stroke-width: 3;
+}
+
+.e-puerta {
+    fill: #1b1606;
+    opacity: 0.85;
+}
+
+.e-alfombra {
+    fill: #8f7a3a;
+}
+
+.e-mancha {
+    fill: rgba(60, 45, 10, 0.3);
+}
+
+.e-luz rect {
+    fill: #fffbe0;
+}
+
+.e-luz .e-luz__brillo {
+    fill: rgba(255, 250, 210, 0.3);
+    filter: blur(18px);
+}
+
+.e-luz {
+    animation: parpadeo-tubo 7s steps(1) var(--d, 0s) infinite;
+}
+
+@keyframes parpadeo-tubo {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    61% {
+        opacity: 0.35;
+    }
+    62% {
+        opacity: 1;
+    }
+    64% {
+        opacity: 0.2;
+    }
+    65% {
+        opacity: 1;
+    }
+}
+
+:root[data-tema="tarde"] .e-luz {
+    opacity: 0.7;
+}
+
+:root[data-tema="noche"] .e-luz rect {
+    fill: #b6a65a;
+}
+
+:root[data-tema="noche"] .e-luz {
+    animation-name: apagon;
+}
+
+@keyframes apagon {
+    0%,
+    100% {
+        opacity: 0.15;
+    }
+    40% {
+        opacity: 0.15;
+    }
+    41% {
+        opacity: 0.9;
+    }
+    43% {
+        opacity: 0.1;
+    }
+    70% {
+        opacity: 0.6;
+    }
+    71% {
+        opacity: 0.1;
+    }
+}
+
+/* Los ojos de la Bacteria: solo de noche, y solo por un momento. */
+.e-ojos {
+    display: none;
+    fill: #fff;
+}
+
+:root[data-tema="noche"] .e-ojos {
+    display: inline;
+    animation: ojos 9s steps(1) infinite;
+}
+
+@keyframes ojos {
+    0%,
+    100% {
+        opacity: 0;
+    }
+    70% {
+        opacity: 1;
+    }
+    74% {
+        opacity: 0;
+    }
+    76% {
+        opacity: 1;
+    }
+    82% {
+        opacity: 0;
+    }
+}
+
+/* ======================================================================
+   Tank Sniper: campo de batalla, sacos de arena y mira telescópica
+   ====================================================================== */
+:root[data-vista="tank-sniper"] {
+    --fondo: #c9d4c4;
+    --caja: #4b5320;
+    --caja-2: #5c6630;
+    --tinta: #f1ecd2;
+    --suave: #cfc9a6;
+    --borde: #23280c;
+    --borde-ancho: 4px;
+    --radio: 4px;
+    --sombra: 0 6px 0 #23280c, 0 16px 30px rgba(0, 0, 0, 0.35);
+    --resalte: #6f7a3a;
+    --remache: #23280c;
+    --f-titulo: "Black Ops One", sans-serif;
+    --f-texto: "Nunito", system-ui, sans-serif;
+    --tam-texto: 1.05rem;
+    --titulo-sombra: 2px 2px 0 #1d2008;
+    --boton: #d6a21e;
+    --boton-tinta: #1d2008;
+    --boton-borde: #1d2008;
+    --boton-sombra: 0 4px 0 #1d2008;
+    --boton-radio: 3px;
+    --vineta: "➤";
+    --globo: #4b5320;
+    --globo-tinta: #f1ecd2;
+    --linea: #1d2008;
+    --color-navegador: #4b5320;
+    color-scheme: dark;
+}
+
+:root[data-vista="tank-sniper"] body {
+    background: linear-gradient(#a9c3c9, #e8d9a8 60%) fixed;
+}
+
+:root[data-vista="tank-sniper"][data-tema="tarde"] body {
+    background: linear-gradient(#ff9a4a, #c2453a 55%, #4a1c14) fixed;
+}
+
+/* De noche: visión nocturna verde. */
+:root[data-vista="tank-sniper"][data-tema="noche"] {
+    --caja: #0b2a12;
+    --caja-2: #0f3a1a;
+    --tinta: #8dffa6;
+    --suave: #4fc06a;
+    --borde: #1f6b33;
+    --resalte: #145024;
+    --remache: #2a8a44;
+    --titulo-sombra: 0 0 8px #3cff6a;
+    --boton: #3cff6a;
+    --boton-tinta: #031a0a;
+    --boton-borde: #031a0a;
+    --globo: #0b2a12;
+    --globo-tinta: #8dffa6;
+    --linea: #3cff6a;
+    --color-navegador: #031a0a;
+}
+
+:root[data-vista="tank-sniper"][data-tema="noche"] body {
+    background: #031a0a;
+}
+
+:root[data-vista="tank-sniper"][data-tema="noche"] .pantalla {
+    background: repeating-linear-gradient(0deg, rgba(60, 255, 106, 0.05) 0 1px, transparent 1px 3px),
+        radial-gradient(circle at center, transparent 55%, rgba(0, 10, 0, 0.7));
+}
+
+/* Camuflaje en las cajas. */
+:root[data-vista="tank-sniper"] .escenario > .caja,
+:root[data-vista="tank-sniper"] .barra {
+    background: radial-gradient(ellipse 60px 40px at 20% 30%, rgba(0, 0, 0, 0.18) 98%, transparent),
+        radial-gradient(ellipse 80px 50px at 75% 65%, rgba(255, 255, 255, 0.07) 98%, transparent),
+        radial-gradient(ellipse 50px 70px at 45% 85%, rgba(0, 0, 0, 0.12) 98%, transparent), var(--caja);
+    background-size: 240px 170px;
+}
+
+:root[data-vista="tank-sniper"] .lista__titulo::before {
+    content: "▣ ";
+    color: var(--boton);
+}
+
+/* Mira telescópica sobre la vitrina. */
+:root[data-vista="tank-sniper"] .vitrina__adorno {
+    background: linear-gradient(
+            transparent calc(50% - 1px),
+            rgba(255, 50, 50, 0.7) calc(50% - 1px) calc(50% + 1px),
+            transparent 0
+        ),
+        linear-gradient(
+            90deg,
+            transparent calc(50% - 1px),
+            rgba(255, 50, 50, 0.7) calc(50% - 1px) calc(50% + 1px),
+            transparent 0
+        ),
+        radial-gradient(circle, transparent 0 46%, rgba(0, 0, 0, 0.5) 47%);
+    background-size:
+        40% 100%,
+        100% 40%,
+        100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+:root[data-vista="tank-sniper"] .vitrina__adorno::after {
+    content: "ZOOM ×4  ·  DIST 0840 m";
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    translate: -50% 0;
+    font-family: "Black Ops One", sans-serif;
+    font-size: 0.85rem;
+    color: #ff5a4a;
+    letter-spacing: 0.1em;
+}
+
+.e-astro {
+    fill: #fff6c8;
+}
+
+:root[data-tema="tarde"] .e-astro {
+    fill: #ff7a2a;
+}
+
+:root[data-vista="tank-sniper"][data-tema="noche"] .e-astro {
+    fill: #b8ffcc;
+    opacity: 0.6;
+}
+
+.e-cerro-lejos {
+    fill: #9aa27a;
+}
+
+.e-cerro {
+    fill: #6f7a45;
+}
+
+.e-cerro-cerca {
+    fill: #4b5320;
+}
+
+:root[data-vista="tank-sniper"][data-tema="tarde"] .e-cerro-lejos {
+    fill: #6b3a2a;
+}
+
+:root[data-vista="tank-sniper"][data-tema="tarde"] .e-cerro {
+    fill: #4a2a1f;
+}
+
+:root[data-vista="tank-sniper"][data-tema="tarde"] .e-cerro-cerca {
+    fill: #2c1a14;
+}
+
+:root[data-vista="tank-sniper"][data-tema="noche"] .e-cerro-lejos {
+    fill: #0f3a1c;
+}
+
+:root[data-vista="tank-sniper"][data-tema="noche"] .e-cerro {
+    fill: #0b2a14;
+}
+
+:root[data-vista="tank-sniper"][data-tema="noche"] .e-cerro-cerca {
+    fill: #061a0c;
+}
+
+.e-tanque rect,
+.e-tanque circle,
+.e-helicoptero rect,
+.e-helicoptero ellipse {
+    fill: #2e3313;
+}
+
+.e-helicoptero line {
+    stroke: #2e3313;
+    stroke-width: 4;
+}
+
+:root[data-tema="noche"] .e-tanque rect,
+:root[data-tema="noche"] .e-tanque circle,
+:root[data-tema="noche"] .e-helicoptero rect,
+:root[data-tema="noche"] .e-helicoptero ellipse {
+    fill: #1e6b34;
+}
+
+.e-tanque .e-rueda {
+    fill: #1b1f08;
+}
+
+.e-canon {
+    animation: retroceso 6s ease-out infinite;
+}
+
+@keyframes retroceso {
+    0%,
+    90% {
+        translate: 0 0;
+    }
+    92% {
+        translate: -22px 0;
+    }
+}
+
+.e-helicoptero {
+    animation: patrulla 28s linear infinite;
+}
+
+@keyframes patrulla {
+    from {
+        translate: -200px 170px;
+    }
+    to {
+        translate: 1800px 110px;
+    }
+}
+
+.e-helice {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: helice 0.18s linear infinite;
+}
+
+@keyframes helice {
+    50% {
+        scale: 0.15 1;
+    }
+}
+
+.e-humo {
+    fill: rgba(70, 70, 60, 0.35);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: humo 5.4s ease-out var(--d, 0s) infinite;
+}
+
+@keyframes humo {
+    from {
+        translate: 0 0;
+        scale: 0.6;
+        opacity: 0.8;
+    }
+    to {
+        translate: 30px -260px;
+        scale: 2.4;
+        opacity: 0;
+    }
+}
+
+.e-explosion {
+    fill: #ffb43a;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: explosion 6s ease-out infinite;
+}
+
+.e-explosion--2 {
+    animation-delay: 3.1s;
+}
+
+@keyframes explosion {
+    0%,
+    88% {
+        opacity: 0;
+        scale: 0.2;
+    }
+    90% {
+        opacity: 1;
+        scale: 1;
+    }
+    100% {
+        opacity: 0;
+        scale: 1.8;
+    }
+}
+
+.e-saco {
+    fill: #b59e66;
+    stroke: #7a6a3f;
+    stroke-width: 3;
+}
+
+:root[data-tema="noche"] .e-saco {
+    fill: #0f3a1a;
+    stroke: #1f6b33;
+}
+
+/* ======================================================================
+   Vigías: Guerra Ferrosa: Ciudad Bastión, chapas y núcleos naranjas
+   ====================================================================== */
+:root[data-vista="guerra-ferrosa"] {
+    --fondo: #8a9099;
+    --caja: #31363d;
+    --caja-2: #3d434b;
+    --tinta: #f1f1f1;
+    --suave: #b9bcc2;
+    --borde: #111;
+    --borde-ancho: 3px;
+    --radio: 0;
+    --sombra: 0 14px 30px rgba(0, 0, 0, 0.45);
+    --resalte: #5a3a22;
+    --remache: #111;
+    --f-titulo: "Russo One", sans-serif;
+    --f-texto: "Nunito", system-ui, sans-serif;
+    --tam-texto: 1.05rem;
+    --titulo-sombra: 0 0 14px rgba(255, 122, 47, 0.55);
+    --boton: #ff7a2f;
+    --boton-tinta: #111;
+    --boton-borde: #111;
+    --boton-sombra: 0 4px 0 #111;
+    --boton-radio: 2px;
+    --vineta: "⬢";
+    --globo: #31363d;
+    --globo-tinta: #f1f1f1;
+    --linea: #111;
+    --color-navegador: #31363d;
+    color-scheme: dark;
+}
+
+:root[data-vista="guerra-ferrosa"] body {
+    background: linear-gradient(#8a9099, #c7c3b8) fixed;
+}
+
+:root[data-vista="guerra-ferrosa"][data-tema="tarde"] body {
+    background: linear-gradient(#c0603a, #3a1d14) fixed;
+}
+
+:root[data-vista="guerra-ferrosa"][data-tema="noche"] body {
+    background: linear-gradient(#0b0c10, #1b1d22) fixed;
+}
+
+/* Chapa cepillada con esquinas cortadas y franja de peligro. */
+:root[data-vista="guerra-ferrosa"] .escenario > .caja {
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 5px),
+        linear-gradient(180deg, #3a3f46, #262a2f);
+    clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+    padding-top: 26px;
+}
+
+:root[data-vista="guerra-ferrosa"] .escenario > .caja::before {
+    display: block;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    translate: none;
+    rotate: none;
+    border: none;
+    background: repeating-linear-gradient(45deg, #ffb000 0 12px, #111 12px 24px);
+}
+
+:root[data-vista="guerra-ferrosa"] .ficha__nombre,
+:root[data-vista="guerra-ferrosa"] .lista__titulo {
+    text-transform: uppercase;
+}
+
+:root[data-vista="guerra-ferrosa"] .vitrina__adorno {
+    box-shadow: inset 0 0 0 3px rgba(255, 122, 47, 0.6);
+    background: linear-gradient(transparent 50%, rgba(255, 122, 47, 0.06) 50%) 0 0 / 100% 4px;
+}
+
+.e-foco {
+    fill: rgba(255, 230, 180, 0.07);
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: foco 9s ease-in-out var(--d, 0s) infinite alternate;
+    display: none;
+}
+
+:root[data-tema="tarde"] .e-foco,
+:root[data-tema="noche"] .e-foco {
+    display: inline;
+}
+
+@keyframes foco {
+    from {
+        rotate: -25deg;
+    }
+    to {
+        rotate: 25deg;
+    }
+}
+
+.e-edificio {
+    fill: #5c636d;
+}
+
+:root[data-vista="guerra-ferrosa"][data-tema="tarde"] .e-edificio {
+    fill: #3a2620;
+}
+
+:root[data-vista="guerra-ferrosa"][data-tema="noche"] .e-edificio {
+    fill: #15171c;
+}
+
+.e-ventana {
+    fill: #ffb347;
+    opacity: 0;
+}
+
+:root[data-tema="tarde"] .e-ventana,
+:root[data-tema="noche"] .e-ventana {
+    animation: ventana 6s steps(1) var(--d, 0s) infinite;
+}
+
+@keyframes ventana {
+    0%,
+    100% {
+        opacity: 0.85;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
+.e-bicho path {
+    fill: #4d4a45;
+    stroke: #222;
+    stroke-width: 4;
+    stroke-linejoin: round;
+}
+
+.e-bicho .e-pata {
+    fill: none;
+    stroke: #333;
+    stroke-width: 7;
+    stroke-linecap: round;
+}
+
+.e-bicho {
+    animation: paso-bicho 1.4s ease-in-out var(--d, 0s) infinite;
+}
+
+@keyframes paso-bicho {
+    50% {
+        translate: 8px -6px;
+    }
+}
+
+.e-nucleo {
+    fill: #ff7a2f;
+    filter: drop-shadow(0 0 10px #ff7a2f);
+    animation: titilar 1.3s ease-in-out infinite;
+}
+
+.e-chispa {
+    fill: #ffcf5a;
+    animation: chispa 3s linear var(--d, 0s) infinite;
+}
+
+@keyframes chispa {
+    from {
+        translate: 0 -10px;
+        opacity: 1;
+    }
+    to {
+        translate: 40px 900px;
+        opacity: 0;
+    }
+}
+
+.e-peligro__a {
+    fill: #ffb000;
+}
+
+.e-peligro__b {
+    fill: #111;
+}
+
+/* ======================================================================
+   Furia de Palitos: arena de pelea al estilo cómic
+   ====================================================================== */
+:root[data-vista="furia-de-palitos"] {
+    --fondo: #fff3d6;
+    --caja: #fffdf8;
+    --caja-2: #fff1c9;
+    --tinta: #111;
+    --suave: #4a4040;
+    --borde: #111;
+    --borde-ancho: 4px;
+    --radio: 0;
+    --sombra: 8px 8px 0 #111;
+    --resalte: #ffe066;
+    --f-titulo: "Bangers", "Impact", sans-serif;
+    --f-texto: "Nunito", system-ui, sans-serif;
+    --tam-texto: 1.06rem;
+    --titulo-sombra: 3px 3px 0 #ff5468;
+    --boton: #ff5468;
+    --boton-tinta: #fff;
+    --boton-borde: #111;
+    --boton-sombra: 5px 5px 0 #111;
+    --boton-radio: 0;
+    --vineta: "✦";
+    --globo: #fffdf8;
+    --globo-tinta: #111;
+    --linea: #111;
+    --color-navegador: #ff5468;
+    color-scheme: light;
+}
+
+:root[data-vista="furia-de-palitos"] body {
+    background-image: radial-gradient(rgba(255, 84, 104, 0.2) 2px, transparent 2.6px);
+    background-size: 14px 14px;
+}
+
+:root[data-vista="furia-de-palitos"][data-tema="tarde"] {
+    --fondo: #ffb36b;
+    --caja-2: #ffe1b8;
+}
+
+:root[data-vista="furia-de-palitos"][data-tema="noche"] {
+    --fondo: #1a0b12;
+    --caja: #24121a;
+    --caja-2: #331a26;
+    --tinta: #fff;
+    --suave: #f0c2cc;
+    --borde: #ff5468;
+    --sombra: 8px 8px 0 #ff5468;
+    --resalte: #4a1d2c;
+    --titulo-sombra: 3px 3px 0 #2b6dff;
+    --boton-borde: #fff;
+    --boton-sombra: 5px 5px 0 #2b6dff;
+    --globo: #24121a;
+    --globo-tinta: #fff;
+    --linea: #fff;
+    --color-navegador: #1a0b12;
+    color-scheme: dark;
+}
+
+:root[data-vista="furia-de-palitos"] .ficha__nombre,
+:root[data-vista="furia-de-palitos"] .lista__titulo,
+:root[data-vista="furia-de-palitos"] .logo__nombre {
+    letter-spacing: 0.05em;
+}
+
+:root[data-vista="furia-de-palitos"] .vitrina {
+    rotate: -1.1deg;
+}
+
+:root[data-vista="furia-de-palitos"] .ficha {
+    rotate: 0.8deg;
+}
+
+/* Barras de vida en la barra de arriba: P1 contra P2. */
+:root[data-vista="furia-de-palitos"] .barra {
+    margin-bottom: 34px;
+}
+
+:root[data-vista="furia-de-palitos"] .barra::after {
+    content: "";
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: -18px;
+    height: 12px;
+    border: 3px solid var(--borde);
+    background: linear-gradient(90deg, #ffe066 0 46%, var(--caja) 46% 54%, #ff5468 54%);
+    animation: vida 6s ease-in-out infinite;
+}
+
+@keyframes vida {
+    50% {
+        background: linear-gradient(90deg, #ffe066 0 30%, var(--caja) 30% 54%, #ff5468 54% 85%, var(--caja) 85%);
+    }
+}
+
+/* Onomatopeyas pegadas a las cajas. */
+:root[data-vista="furia-de-palitos"] .escenario > .caja::before {
+    display: block;
+    top: -18px;
+    left: auto;
+    right: 16px;
+    width: auto;
+    height: auto;
+    translate: none;
+    rotate: 8deg;
+    padding: 6px 16px;
+    border: 3px solid #111;
+    background: #ffe066;
+    color: #111;
+    font-family: "Bangers", sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.06em;
+    clip-path: polygon(
+        0 18%,
+        12% 0,
+        30% 14%,
+        50% 0,
+        70% 14%,
+        88% 0,
+        100% 18%,
+        92% 50%,
+        100% 82%,
+        86% 100%,
+        68% 86%,
+        50% 100%,
+        32% 86%,
+        14% 100%,
+        0 82%,
+        8% 50%
+    );
+}
+
+:root[data-vista="furia-de-palitos"] .vitrina::before {
+    content: "ROUND 1";
+}
+
+:root[data-vista="furia-de-palitos"] .ficha::before {
+    content: "¡PUM!";
+    background: #7fe7ff;
+}
+
+:root[data-vista="furia-de-palitos"] .lista::before {
+    content: "K.O.";
+    background: #ff5468;
+    color: #fff;
+}
+
+.e-velocidad {
+    stroke: rgba(0, 0, 0, 0.06);
+    stroke-width: 8;
+    animation: titilar 0.6s steps(2) var(--d, 0s) infinite;
+}
+
+:root[data-tema="noche"] .e-velocidad {
+    stroke: rgba(255, 84, 104, 0.12);
+}
+
+.e-vs {
+    font-family: "Bangers", sans-serif;
+    font-size: 420px;
+    fill: rgba(255, 84, 104, 0.12);
+}
+
+.e-foco-arena {
+    fill: rgba(255, 255, 255, 0.35);
+}
+
+:root[data-tema="noche"] .e-foco-arena {
+    fill: rgba(255, 220, 150, 0.1);
+}
+
+.e-piso {
+    fill: rgba(0, 0, 0, 0.15);
+}
+
+.e-palito circle,
+.e-palito path {
+    fill: none;
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.e-palito--izq circle,
+.e-palito--izq path {
+    stroke: #2b6dff;
+}
+
+.e-palito--der circle,
+.e-palito--der path {
+    stroke: #ff5468;
+}
+
+.e-palito {
+    animation: guardia 0.8s ease-in-out infinite;
+}
+
+.e-palito--der {
+    animation-delay: -0.4s;
+}
+
+@keyframes guardia {
+    50% {
+        translate: 0 6px;
+    }
+}
+
+.e-brazo-golpe {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    animation: golpe-palito 1.8s ease-in-out infinite;
+}
+
+.e-palito--der .e-brazo-golpe {
+    animation-delay: -0.9s;
+}
+
+@keyframes golpe-palito {
+    0%,
+    70%,
+    100% {
+        scale: 1 1;
+    }
+    78% {
+        scale: 1.9 1;
+    }
+}
+
+.e-elemento {
+    animation: elemento 5s ease-in var(--d, 0s) infinite;
+}
+
+.e-elemento--fuego {
+    fill: #ff7a1a;
+}
+.e-elemento--rayo {
+    fill: #ffd000;
+}
+.e-elemento--hielo {
+    fill: #5fd8ff;
+}
+.e-elemento--veneno {
+    fill: #6ee03a;
+}
+.e-elemento--sombra {
+    fill: #7a3cff;
+}
+.e-elemento--espada {
+    fill: #fff2a0;
+    stroke: #b8860b;
+    stroke-width: 2;
+}
+
+@keyframes elemento {
+    from {
+        translate: 0 0;
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    to {
+        translate: 30px -880px;
+        opacity: 0;
+    }
+}
+
+/* ======================================================================
+   Legiones de Oro: madera, oro y castillos en un solo carril
+   ====================================================================== */
+:root[data-vista="legiones-de-oro"] {
+    --fondo: #8fd3ff;
+    --caja: #7a4c22;
+    --caja-2: #8f5d2d;
+    --tinta: #fff6dc;
+    --suave: #f0d9a8;
+    --borde: #ffcc33;
+    --borde-ancho: 4px;
+    --radio: 14px;
+    --sombra: 0 0 0 4px #5a3613, 0 10px 0 4px #3d240c;
+    --resalte: #a8743a;
+    --remache: #ffcc33;
+    --f-titulo: "Luckiest Guy", "Lilita One", sans-serif;
+    --f-texto: "Nunito", system-ui, sans-serif;
+    --tam-texto: 1.06rem;
+    --titulo-sombra: 3px 3px 0 #5a3613;
+    --boton: #ffcc33;
+    --boton-tinta: #5a3613;
+    --boton-borde: #5a3613;
+    --boton-sombra: 0 5px 0 #5a3613;
+    --boton-radio: 12px;
+    --vineta: "●";
+    --globo: #7a4c22;
+    --globo-tinta: #fff6dc;
+    --linea: #3d240c;
+    --color-navegador: #7a4c22;
+    color-scheme: dark;
+}
+
+:root[data-vista="legiones-de-oro"] body {
+    background: linear-gradient(#6cc4ff, #d9f1ff) fixed;
+}
+
+:root[data-vista="legiones-de-oro"][data-tema="tarde"] body {
+    background: linear-gradient(#ff9d4d, #ffe2a8) fixed;
+}
+
+:root[data-vista="legiones-de-oro"][data-tema="noche"] body {
+    background: linear-gradient(#0c1838, #22345e) fixed;
+}
+
+/* Tablas de madera con vetas. */
+:root[data-vista="legiones-de-oro"] .escenario > .caja,
+:root[data-vista="legiones-de-oro"] .barra {
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 22px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 40px, rgba(0, 0, 0, 0.04) 40px 80px),
+        linear-gradient(#8a5a2b, #6b4220);
+}
+
+:root[data-vista="legiones-de-oro"] .ficha__destacados li::before {
+    color: #ffcc33;
+    text-shadow: 0 0 6px #ffcc33;
+}
+
+:root[data-vista="legiones-de-oro"] .tarjeta {
+    background: #5a3613;
+    color: #fff6dc;
+}
+
+:root[data-vista="legiones-de-oro"] .tarjeta[aria-pressed="true"] {
+    background: #a8743a;
+}
+
+.e-nube {
+    animation: nube 70s linear var(--d, 0s) infinite;
+}
+
+.e-nube ellipse {
+    fill: rgba(255, 255, 255, 0.9);
+}
+
+:root[data-tema="noche"] .e-nube ellipse {
+    fill: rgba(255, 255, 255, 0.12);
+}
+
+@keyframes nube {
+    from {
+        translate: -200px 0;
+    }
+    to {
+        translate: 1800px 0;
+    }
+}
+
+:root[data-vista="legiones-de-oro"] .e-astro {
+    fill: #ffe066;
+}
+
+:root[data-vista="legiones-de-oro"][data-tema="tarde"] .e-astro {
+    fill: #ff8a3d;
+}
+
+:root[data-vista="legiones-de-oro"][data-tema="noche"] .e-astro {
+    fill: #f4f1d8;
+}
+
+:root[data-vista="legiones-de-oro"] .e-cerro {
+    fill: #5fb84a;
+}
+
+:root[data-vista="legiones-de-oro"][data-tema="tarde"] .e-cerro {
+    fill: #7a8a2c;
+}
+
+:root[data-vista="legiones-de-oro"][data-tema="noche"] .e-cerro {
+    fill: #1d3a2a;
+}
+
+.e-carril {
+    fill: #c9a36a;
+}
+
+:root[data-tema="noche"] .e-carril {
+    fill: #5a4a34;
+}
+
+.e-carril__borde {
+    stroke: #8a6a3a;
+    stroke-width: 5;
+    stroke-dasharray: 22 14;
+}
+
+.e-castillo rect,
+.e-castillo path {
+    fill: #a7a9b8;
+    stroke: #4a4a5a;
+    stroke-width: 4;
+}
+
+.e-castillo line {
+    stroke: #4a4a5a;
+    stroke-width: 4;
+}
+
+.e-castillo .e-puerta-castillo {
+    fill: #4a2e14;
+}
+
+.e-castillo--azul .e-bandera {
+    fill: #3a6ff0;
+}
+
+.e-castillo--rojo .e-bandera {
+    fill: #e8323c;
+}
+
+.e-bandera {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    animation: ondear 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes ondear {
+    to {
+        scale: 0.8 1.1;
+    }
+}
+
+.e-antorcha {
+    display: none;
+    fill: #ffb02e;
+    filter: drop-shadow(0 0 12px #ff8a00);
+    animation: titilar 0.5s ease-in-out infinite;
+}
+
+:root[data-tema="noche"] .e-antorcha,
+:root[data-tema="tarde"] .e-antorcha {
+    display: inline;
+}
+
+.e-guerrero circle,
+.e-guerrero rect {
+    stroke: #222;
+    stroke-width: 2;
+}
+
+.e-guerrero--azul circle,
+.e-guerrero--azul rect {
+    fill: #3a6ff0;
+}
+
+.e-guerrero--rojo circle,
+.e-guerrero--rojo rect {
+    fill: #e8323c;
+}
+
+.e-guerrero path {
+    stroke: #222;
+    stroke-width: 5;
+}
+
+.e-lanza {
+    stroke: #e8e8e8;
+    stroke-width: 3;
+}
+
+.e-guerrero--azul {
+    animation: marcha-azul 9s linear var(--d, 0s) infinite;
+}
+
+.e-guerrero--rojo {
+    animation: marcha-roja 9s linear var(--d, 0s) infinite;
+}
+
+@keyframes marcha-azul {
+    from {
+        translate: 240px 0;
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    to {
+        translate: 780px 0;
+        opacity: 0;
+    }
+}
+
+@keyframes marcha-roja {
+    from {
+        translate: 1360px 0;
+        opacity: 1;
+        scale: -1 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    to {
+        translate: 820px 0;
+        opacity: 0;
+        scale: -1 1;
+    }
+}
+
+.e-moneda {
+    animation: caer 6s linear var(--d, 0s) infinite;
+}
+
+.e-moneda ellipse {
+    fill: #ffcc33;
+    stroke: #b8860b;
+    stroke-width: 3;
+}
+
+.e-moneda text {
+    font-family: "Luckiest Guy", sans-serif;
+    font-size: 16px;
+    fill: #b8860b;
+}
+
+.e-moneda > * {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: girar-moneda 0.9s linear infinite;
+}
+
+@keyframes caer {
+    from {
+        translate: 0 -40px;
+    }
+    to {
+        translate: 0 760px;
+    }
+}
+
+@keyframes girar-moneda {
+    50% {
+        scale: 0.1 1;
+    }
+}
+
+/* ======================================================================
+   Cancha Brava: estadio cerrado, marcador LED y reflectores
+   ====================================================================== */
+:root[data-vista="cancha-brava"] {
+    --fondo: #3fa34d;
+    --caja: rgba(8, 30, 16, 0.86);
+    --caja-2: rgba(255, 255, 255, 0.1);
+    --tinta: #fff;
+    --suave: #cfe9d4;
+    --borde: #fff;
+    --borde-ancho: 3px;
+    --radio: 12px;
+    --sombra: 0 12px 30px rgba(0, 0, 0, 0.35);
+    --resalte: rgba(94, 240, 143, 0.28);
+    --f-titulo: "Bungee", "Lilita One", sans-serif;
+    --f-texto: "Nunito", system-ui, sans-serif;
+    --tam-texto: 1.05rem;
+    --titulo-sombra: 0 3px 0 rgba(0, 0, 0, 0.4);
+    --boton: #ffd400;
+    --boton-tinta: #0a1f10;
+    --boton-borde: #0a1f10;
+    --boton-sombra: 0 4px 0 #0a1f10;
+    --boton-radio: 8px;
+    --vineta: "⚽";
+    --globo: #0a1f10;
+    --globo-tinta: #fff;
+    --linea: #0a1f10;
+    --color-navegador: #2f8a3d;
+    color-scheme: dark;
+}
+
+:root[data-vista="cancha-brava"] body {
+    background: repeating-linear-gradient(90deg, #3fa34d 0 90px, #369443 90px 180px) fixed;
+}
+
+:root[data-vista="cancha-brava"][data-tema="tarde"] body {
+    background: repeating-linear-gradient(90deg, #5a9a3a 0 90px, #4d8a33 90px 180px) fixed;
+}
+
+:root[data-vista="cancha-brava"][data-tema="noche"] body {
+    background: repeating-linear-gradient(90deg, #1d5a2a 0 90px, #184e24 90px 180px) fixed;
+}
+
+:root[data-vista="cancha-brava"] .escenario > .caja,
+:root[data-vista="cancha-brava"] .barra {
+    backdrop-filter: blur(3px);
+}
+
+/* La cabecera de la ficha es un marcador LED. */
+:root[data-vista="cancha-brava"] .ficha__cabecera {
+    padding: 10px 16px;
+    margin: -6px -8px 8px;
+    background: #050805;
+    border: 3px solid #333;
+    border-radius: 8px;
+}
+
+:root[data-vista="cancha-brava"] .ficha__nombre {
+    color: #ffd400;
+    text-shadow: 0 0 10px rgba(255, 212, 0, 0.7);
+}
+
+:root[data-vista="cancha-brava"] .ficha__version {
+    background: #e8323c;
+    color: #fff;
+    border-color: #fff;
+    font-family: "Bungee", sans-serif;
+}
+
+:root[data-vista="cancha-brava"] .ficha__destacados li::before {
+    font-size: 0.85em;
+}
+
+.e-tribuna {
+    fill: #59636e;
+}
+
+:root[data-tema="noche"] .e-tribuna {
+    fill: #161b22;
+}
+
+.e-hincha {
+    animation: hinchada 0.9s ease-in-out var(--d, 0s) infinite;
+}
+
+.e-hincha--0 {
+    fill: #e8323c;
+}
+
+.e-hincha--1 {
+    fill: #ffd400;
+}
+
+.e-hincha--2 {
+    fill: #fff;
+}
+
+@keyframes hinchada {
+    50% {
+        translate: 0 -8px;
+    }
+}
+
+.e-flash {
+    fill: #fff;
+    opacity: 0;
+}
+
+:root[data-tema="tarde"] .e-flash,
+:root[data-tema="noche"] .e-flash {
+    animation: flash 4s steps(1) var(--d, 0s) infinite;
+}
+
+@keyframes flash {
+    0%,
+    100% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    53% {
+        opacity: 0;
+    }
+}
+
+.e-pared {
+    fill: #e8323c;
+}
+
+.e-lineas rect,
+.e-lineas line,
+.e-lineas circle {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.65);
+    stroke-width: 6;
+}
+
+.e-lineas .e-punto {
+    fill: #fff;
+}
+
+.e-cono {
+    display: none;
+    fill: rgba(255, 255, 220, 0.1);
+}
+
+:root[data-tema="tarde"] .e-cono,
+:root[data-tema="noche"] .e-cono {
+    display: inline;
+}
+
+.e-lampara {
+    fill: #d8d8d8;
+    stroke: #333;
+    stroke-width: 3;
+}
+
+:root[data-tema="noche"] .e-lampara {
+    fill: #fffbe0;
+    filter: drop-shadow(0 0 16px #fffbe0);
+}
+
+.e-pelota {
+    animation: rebote 9s linear infinite;
+}
+
+.e-pelota circle {
+    fill: #fff;
+    stroke: #111;
+    stroke-width: 3;
+}
+
+.e-pelota path {
+    fill: #111;
+}
+
+@keyframes rebote {
+    0% {
+        translate: 300px 720px;
+    }
+    25% {
+        translate: 1300px 420px;
+    }
+    50% {
+        translate: 900px 840px;
+    }
+    75% {
+        translate: 200px 460px;
+    }
+    100% {
+        translate: 300px 720px;
+    }
+}
+
+/* ======================================================================
+   Fronteras del Eco: piedra y oro, Corona del Alba contra Clanes de la Ceniza
+   ====================================================================== */
+:root[data-vista="fronteras-del-eco"] {
+    --fondo: #1c2328;
+    --caja: #1b2329;
+    --caja-2: #26313a;
+    --tinta: #f1e6c8;
+    --suave: #c4b48a;
+    --borde: #c9a85a;
+    --borde-ancho: 3px;
+    --radio: 4px;
+    --sombra: 0 0 0 3px #0d1114, 0 14px 30px rgba(0, 0, 0, 0.5);
+    --resalte: #3a3020;
+    --f-titulo: "Cinzel", Georgia, serif;
+    --f-texto: "Nunito", system-ui, sans-serif;
+    --tam-texto: 1.04rem;
+    --titulo-sombra: 0 2px 0 #000;
+    --boton: linear-gradient(90deg, #3a6ff0, #c0302a);
+    --boton-tinta: #fff7e0;
+    --boton-borde: #c9a85a;
+    --boton-sombra: 0 4px 0 #0d1114;
+    --boton-radio: 3px;
+    --vineta: "⚔";
+    --globo: #1b2329;
+    --globo-tinta: #f1e6c8;
+    --linea: #0d1114;
+    --color-navegador: #1b2329;
+    color-scheme: dark;
+}
+
+:root[data-vista="fronteras-del-eco"] .ficha__nombre,
+:root[data-vista="fronteras-del-eco"] .lista__titulo,
+:root[data-vista="fronteras-del-eco"] .logo__nombre {
+    font-weight: 900;
+}
+
+/* Piedra oscura con esquinas doradas, como los paneles del juego. */
+:root[data-vista="fronteras-del-eco"] .escenario > .caja,
+:root[data-vista="fronteras-del-eco"] .barra {
+    background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.04), transparent 60%),
+        linear-gradient(#222c33, #161d22);
+}
+
+:root[data-vista="fronteras-del-eco"] .escenario > .caja::before {
+    display: block;
+    inset: -3px;
+    top: -3px;
+    left: -3px;
+    width: auto;
+    height: auto;
+    translate: none;
+    rotate: none;
+    border: none;
+    --oro: #f0d488;
+    background:
+        linear-gradient(var(--oro), var(--oro)) 0 0 / 26px 5px no-repeat,
+        linear-gradient(var(--oro), var(--oro)) 0 0 / 5px 26px no-repeat,
+        linear-gradient(var(--oro), var(--oro)) 100% 0 / 26px 5px no-repeat,
+        linear-gradient(var(--oro), var(--oro)) 100% 0 / 5px 26px no-repeat,
+        linear-gradient(var(--oro), var(--oro)) 0 100% / 26px 5px no-repeat,
+        linear-gradient(var(--oro), var(--oro)) 0 100% / 5px 26px no-repeat,
+        linear-gradient(var(--oro), var(--oro)) 100% 100% / 26px 5px no-repeat,
+        linear-gradient(var(--oro), var(--oro)) 100% 100% / 5px 26px no-repeat;
+}
+
+/* El resumen es un pergamino, como las fichas de habilidades del juego. */
+:root[data-vista="fronteras-del-eco"] .ficha__resumen {
+    padding: 12px 16px;
+    background: #f1e2bc;
+    color: #3a2a14;
+    border: 2px solid #8a6a2a;
+    border-radius: 3px;
+}
+
+.e-alba-1 {
+    stop-color: #6fa8ff;
+}
+.e-alba-2 {
+    stop-color: #f6d7a0;
+}
+.e-ceniza-1 {
+    stop-color: #6a2a22;
+}
+.e-ceniza-2 {
+    stop-color: #e0784a;
+}
+
+:root[data-tema="tarde"] .e-alba-1 {
+    stop-color: #f39a5a;
+}
+:root[data-tema="tarde"] .e-alba-2 {
+    stop-color: #ffd08a;
+}
+:root[data-tema="tarde"] .e-ceniza-1 {
+    stop-color: #3a1010;
+}
+:root[data-tema="tarde"] .e-ceniza-2 {
+    stop-color: #c04a2a;
+}
+
+:root[data-tema="noche"] .e-alba-1 {
+    stop-color: #0d1a3a;
+}
+:root[data-tema="noche"] .e-alba-2 {
+    stop-color: #2a3a6a;
+}
+:root[data-tema="noche"] .e-ceniza-1 {
+    stop-color: #12060a;
+}
+:root[data-tema="noche"] .e-ceniza-2 {
+    stop-color: #5a1a14;
+}
+
+.e-rayos {
+    fill: rgba(255, 240, 190, 0.14);
+    transform-box: view-box;
+    transform-origin: 280px 380px;
+    animation: girar 90s linear infinite;
+}
+
+:root[data-tema="noche"] .e-rayos {
+    display: none;
+}
+
+.e-luna-roja {
+    fill: #ff5a3a;
+    opacity: 0.25;
+}
+
+:root[data-tema="noche"] .e-luna-roja {
+    opacity: 1;
+    filter: drop-shadow(0 0 20px #ff5a3a);
+}
+
+.e-montana {
+    fill: #4a5a6a;
+}
+
+:root[data-tema="tarde"] .e-montana {
+    fill: #3a2a3a;
+}
+
+:root[data-tema="noche"] .e-montana {
+    fill: #141a26;
+}
+
+.e-pasto {
+    fill: #4f8a3a;
+}
+
+.e-tierra {
+    fill: #6a3a2a;
+}
+
+:root[data-tema="noche"] .e-pasto {
+    fill: #2a4a24;
+}
+
+:root[data-tema="noche"] .e-tierra {
+    fill: #2a1410;
+}
+
+.e-rio {
+    fill: #4aa0d8;
+}
+
+:root[data-tema="noche"] .e-rio {
+    fill: #1a3a5a;
+}
+
+.e-castillo rect {
+    fill: #9aa4b0;
+}
+
+:root[data-vista="fronteras-del-eco"] .e-castillo rect {
+    stroke: #3a4048;
+}
+
+.e-castillo .e-techo {
+    fill: #3a6ff0;
+    stroke: #22305a;
+    stroke-width: 3;
+}
+
+.e-choza rect {
+    fill: #6b4a2a;
+    stroke: #2a1a0a;
+    stroke-width: 4;
+}
+
+.e-choza .e-techo {
+    fill: #8a3a1a;
+    stroke: #2a1a0a;
+    stroke-width: 4;
+}
+
+.e-cuerno {
+    fill: none;
+    stroke: #f1e6c8;
+    stroke-width: 9;
+    stroke-linecap: round;
+}
+
+.e-estandarte line {
+    stroke: #5a4a3a;
+    stroke-width: 5;
+}
+
+.e-estandarte--alba path {
+    fill: #3a6ff0;
+    stroke: #f0d488;
+    stroke-width: 3;
+}
+
+.e-estandarte--ceniza path {
+    fill: #c0302a;
+    stroke: #f0d488;
+    stroke-width: 3;
+}
+
+.e-estandarte--alba .e-emblema {
+    fill: #ffd23f;
+}
+
+.e-estandarte--ceniza .e-emblema {
+    fill: #f1e6c8;
+}
+
+.e-ave path {
+    fill: none;
+    stroke: #f1e6c8;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.e-ave {
+    animation: ave 30s linear infinite;
+}
+
+@keyframes ave {
+    from {
+        translate: -100px 260px;
+    }
+    50% {
+        translate: 800px 180px;
+    }
+    to {
+        translate: 1700px 240px;
+    }
+}
+
+.e-brasa {
+    fill: #ff8a3a;
+    animation: elemento 6s ease-out var(--d, 0s) infinite;
+}
+
+/* ======================================================================
+   Pulso Cúbico: neón que salta con la música
+   ====================================================================== */
+:root[data-vista="pulso-cubico"] {
+    --fondo: #12052b;
+    --caja: rgba(20, 6, 45, 0.8);
+    --caja-2: rgba(63, 230, 255, 0.08);
+    --tinta: #f4f0ff;
+    --suave: #b9a8e6;
+    --borde: #3fe6ff;
+    --borde-ancho: 2px;
+    --radio: 14px;
+    --sombra: 0 0 0 1px #3fe6ff, 0 0 22px rgba(63, 230, 255, 0.45), inset 0 0 18px rgba(255, 63, 164, 0.15);
+    --resalte: rgba(255, 63, 164, 0.25);
+    --f-titulo: "Orbitron", sans-serif;
+    --f-texto: "Nunito", system-ui, sans-serif;
+    --tam-texto: 1.04rem;
+    --titulo-sombra: 0 0 12px #3fe6ff, 0 0 2px #fff;
+    --boton: #ff3fa4;
+    --boton-tinta: #fff;
+    --boton-borde: #ffd1ee;
+    --boton-sombra: 0 0 18px #ff3fa4;
+    --boton-radio: 10px;
+    --vineta: "◆";
+    --globo: #1d0a40;
+    --globo-tinta: #f4f0ff;
+    --linea: #3fe6ff;
+    --corte: #1a0838;
+    --color-navegador: #12052b;
+    color-scheme: dark;
+}
+
+:root[data-vista="pulso-cubico"] body {
+    background: linear-gradient(#12052b, #2a0b4a 70%) fixed;
+}
+
+:root[data-vista="pulso-cubico"][data-tema="tarde"] {
+    --borde: #ffb347;
+    --sombra: 0 0 0 1px #ffb347, 0 0 22px rgba(255, 140, 80, 0.45);
+    --titulo-sombra: 0 0 12px #ff6a7a, 0 0 2px #fff;
+    --corte: #7a2a6a;
+    --linea: #ffb347;
+}
+
+:root[data-vista="pulso-cubico"][data-tema="tarde"] body {
+    background: linear-gradient(#2a0b4a, #ff6a7a) fixed;
+}
+
+:root[data-vista="pulso-cubico"][data-tema="dia"] {
+    --caja: rgba(255, 255, 255, 0.8);
+    --caja-2: rgba(138, 63, 255, 0.08);
+    --tinta: #2a0f4a;
+    --suave: #6a4a8a;
+    --borde: #8a3fff;
+    --sombra: 0 0 0 1px #8a3fff, 0 0 20px rgba(138, 63, 255, 0.35);
+    --titulo-sombra: 0 0 10px rgba(63, 230, 255, 0.9);
+    --boton: #8a3fff;
+    --boton-sombra: 0 0 16px rgba(138, 63, 255, 0.7);
+    --globo: #fff;
+    --globo-tinta: #2a0f4a;
+    --linea: #8a3fff;
+    --corte: #d8dcff;
+    --color-navegador: #c9e8ff;
+    color-scheme: light;
+}
+
+:root[data-vista="pulso-cubico"][data-tema="dia"] body {
+    background: linear-gradient(#c9e8ff, #ffd1f0) fixed;
+}
+
+:root[data-vista="pulso-cubico"] .escenario > .caja,
+:root[data-vista="pulso-cubico"] .barra {
+    backdrop-filter: blur(4px);
+    transition:
+        scale 0.1s,
+        box-shadow 0.1s;
+}
+
+:root[data-vista="pulso-cubico"] .ficha__nombre,
+:root[data-vista="pulso-cubico"] .lista__titulo {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* La página salta con cada pulso de la música. */
+:root[data-vista="pulso-cubico"].pulso .escenario > .caja {
+    scale: 1.005;
+}
+
+:root[data-vista="pulso-cubico"].pulso-fuerte .escenario > .caja {
+    scale: 1.012;
+    box-shadow:
+        0 0 0 2px var(--borde),
+        0 0 36px var(--borde);
+}
+
+:root[data-vista="pulso-cubico"].pulso-fuerte .logo__dibujo {
+    scale: 1.15;
+}
+
+.e-sol-1 {
+    stop-color: #ffe14a;
+}
+
+.e-sol-2 {
+    stop-color: #ff3fa4;
+}
+
+:root[data-tema="dia"] .e-sol-grupo {
+    opacity: 0.55;
+}
+
+.e-corte {
+    fill: var(--corte);
+}
+
+.e-torre-neon {
+    fill: rgba(63, 230, 255, 0.1);
+    stroke: var(--linea);
+    stroke-width: 2;
+}
+
+.e-diamante {
+    fill: #3fe6ff;
+    opacity: 0.5;
+    animation: titilar 2s ease-in-out var(--d, 0s) infinite;
+}
+
+.e-grilla {
+    position: absolute;
+    left: -50%;
+    right: -50%;
+    bottom: 0;
+    height: 42%;
+    background-image: linear-gradient(rgba(255, 63, 164, 0.75) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(255, 63, 164, 0.75) 2px, transparent 2px);
+    background-size: 80px 80px;
+    transform: perspective(420px) rotateX(62deg);
+    transform-origin: 50% 100%;
+    mask-image: linear-gradient(transparent, #000 45%);
+    animation: grilla 0.94s linear infinite;
+}
+
+:root[data-tema="dia"] .e-grilla {
+    background-image: linear-gradient(rgba(138, 63, 255, 0.55) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(138, 63, 255, 0.55) 2px, transparent 2px);
+}
+
+@keyframes grilla {
+    to {
+        background-position: 0 80px;
+    }
+}
+
+.e-pista {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 120px;
+}
+
+.e-suelo {
+    fill: var(--linea);
+    opacity: 0.6;
+}
+
+.e-pincho {
+    fill: var(--fondo);
+    stroke: #ff3fa4;
+    stroke-width: 3;
+}
+
+.e-cubo-viaje {
+    animation: viaje 12s linear infinite;
+}
+
+@keyframes viaje {
+    from {
+        translate: -60px 96px;
+    }
+    to {
+        translate: 1660px 96px;
+    }
+}
+
+.e-cubo {
+    animation: salto-cubo 0.938s ease-in-out infinite;
+}
+
+.e-cubo rect {
+    fill: #3fe6ff;
+    stroke: #fff;
+    stroke-width: 3;
+}
+
+.e-cubo .e-cubo__ojo {
+    fill: #ff3fa4;
+    stroke: none;
+}
+
+@keyframes salto-cubo {
+    0%,
+    100% {
+        translate: 0 0;
+        rotate: 0deg;
+    }
+    50% {
+        translate: 0 -80px;
+        rotate: 90deg;
+    }
+}
+
+/* ======================================================================
+   Cortinas de entrada de cada mundo
+   ====================================================================== */
+.cortina[data-para="rincon"] {
+    --f-titulo: "Lilita One", sans-serif;
+    background:
+        linear-gradient(rgba(70, 120, 200, 0.18) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(90deg, rgba(70, 120, 200, 0.18) 1px, transparent 1px) 0 0 / 28px 28px,
+        #fdf8ea;
+    color: #ff6b4a;
+}
+
+.cortina[data-para="nivel-cero"] {
+    --f-titulo: "VT323", monospace;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.25) 0 2px, transparent 2px 4px), #1a1a1a;
+    color: #fff;
+    text-shadow:
+        3px 0 rgba(255, 0, 0, 0.7),
+        -3px 0 rgba(0, 140, 255, 0.7);
+}
+
+.cortina[data-para="tank-sniper"] {
+    --f-titulo: "Black Ops One", sans-serif;
+    background: radial-gradient(circle, #4b5320 0 30%, #111 31%);
+    color: #f1ecd2;
+}
+
+.cortina[data-para="guerra-ferrosa"] {
+    --f-titulo: "Russo One", sans-serif;
+    background:
+        repeating-linear-gradient(45deg, rgba(255, 176, 0, 0.9) 0 30px, rgba(17, 17, 17, 0.9) 30px 60px) 0 0 / 100% 40px
+            no-repeat,
+        repeating-linear-gradient(45deg, rgba(255, 176, 0, 0.9) 0 30px, rgba(17, 17, 17, 0.9) 30px 60px) 0 100% / 100%
+            40px no-repeat,
+        #2a2e33;
+    color: #ff7a2f;
+}
+
+.cortina[data-para="furia-de-palitos"] {
+    --f-titulo: "Bangers", sans-serif;
+    background: repeating-conic-gradient(from 0deg at 50% 50%, #ffe066 0 10deg, #ff5468 10deg 20deg);
+    color: #fff;
+    -webkit-text-stroke: 2px #111;
+}
+
+.cortina[data-para="legiones-de-oro"] {
+    --f-titulo: "Luckiest Guy", sans-serif;
+    background: radial-gradient(circle, #ffe07a, #b8860b);
+    color: #5a3613;
+}
+
+.cortina[data-para="cancha-brava"] {
+    --f-titulo: "Bungee", sans-serif;
+    background: repeating-linear-gradient(90deg, #3fa34d 0 90px, #369443 90px 180px);
+    color: #ffd400;
+}
+
+.cortina[data-para="fronteras-del-eco"] {
+    --f-titulo: "Cinzel", serif;
+    background: linear-gradient(90deg, #2a4a9a 0 50%, #7a1e18 50%);
+    color: #f0d488;
+}
+
+.cortina[data-para="pulso-cubico"] {
+    --f-titulo: "Orbitron", sans-serif;
+    background: #12052b;
+    color: #3fe6ff;
+    text-shadow:
+        0 0 16px #3fe6ff,
+        0 0 40px #ff3fa4;
+}

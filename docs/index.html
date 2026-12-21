@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-vista="rincon" data-tema="noche" data-modo-tema="auto">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,11 +7,11 @@
         <title>Miguel Ángel Games</title>
         <meta
             name="claude:search"
-            content="Vitrina web de videojuegos hechos en casa: terror, tanques, disparos, peleas y estrategia. Se elige un juego de la lista y se ven sus capturas grandes, su resumen y lo que tiene de especial. Estilo de menú de videojuego con cajas de borde grueso, modo noche y modo día. Parecido a la página de una tienda de juegos o al portafolio de un estudio indie." />
+            content="Web de videojuegos hechos en casa que funciona como un juego: un cuaderno cuadriculado con dibujos donde cada juego es un cartucho, y al elegirlo toda la página se transforma en su mundo (pasillos amarillos de terror, campo de batalla de tanques, ciudad de chatarra, arena de pelea, castillos dorados, estadio de fútbol, reinos de fantasía y neón rítmico). Música generada por código, temas de día, tarde y noche, y un robot ayudante." />
         <meta
             name="description"
-            content="Juegos inventados por Miguel Ángel: terror, tanques, disparos, peleas y estrategia." />
-        <meta name="theme-color" content="#0b1424" />
+            content="Juegos inventados por Miguel Ángel: terror, tanques, disparos, peleas, estrategia, fútbol y ritmo." />
+        <meta name="theme-color" content="#1d2b4f" />
         <link rel="canonical" href="https://max-power-7.github.io/miguel-angel-games/" />
 
         <!--
@@ -25,44 +25,41 @@
         <meta property="og:title" content="Miguel Ángel Games" />
         <meta
             property="og:description"
-            content="Juegos inventados por Miguel Ángel: terror, tanques, disparos, peleas y estrategia." />
+            content="Juegos inventados por Miguel Ángel: terror, tanques, disparos, peleas, estrategia, fútbol y ritmo." />
         <meta property="og:url" content="https://max-power-7.github.io/miguel-angel-games/" />
-        <meta property="og:image" content="https://max-power-7.github.io/miguel-angel-games/img/compartir.jpg?v=1" />
+        <meta property="og:image" content="https://max-power-7.github.io/miguel-angel-games/img/compartir.jpg?v=2" />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta
             property="og:image:alt"
-            content="Miguel Ángel Games: portadas de Nivel Cero, Tank Sniper, Vigías y Furia de Palitos" />
+            content="Miguel Ángel Games: el cuaderno de juegos de Miguel Ángel con sus cartuchos" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Miguel Ángel Games" />
         <meta
             name="twitter:description"
-            content="Juegos inventados por Miguel Ángel: terror, tanques, disparos, peleas y estrategia." />
-        <meta name="twitter:image" content="https://max-power-7.github.io/miguel-angel-games/img/compartir.jpg?v=1" />
+            content="Juegos inventados por Miguel Ángel: terror, tanques, disparos, peleas, estrategia, fútbol y ritmo." />
+        <meta name="twitter:image" content="https://max-power-7.github.io/miguel-angel-games/img/compartir.jpg?v=2" />
         <link rel="icon" href="img/icono.svg" type="image/svg+xml" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <!-- Una letra por mundo; el navegador solo descarga las que se usan en la vista abierta. -->
         <link
-            href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Bangers&family=Black+Ops+One&family=Bungee&family=Cinzel:wght@700;900&family=Lilita+One&family=Luckiest+Guy&family=Nunito:wght@600;800&family=Orbitron:wght@600;900&family=Patrick+Hand&family=Russo+One&family=VT323&display=swap"
             rel="stylesheet" />
         <link rel="stylesheet" href="css/estilos.css" />
-        <!-- Antes de pintar: se aplica el tema guardado para que no parpadee. -->
-        <script>
-            try {
-                const tema = localStorage.getItem("tema");
-                if (tema) document.documentElement.dataset.theme = tema;
-            } catch {
-                /* Sin almacenamiento: se usa el tema del sistema. */
-            }
-        </script>
+        <link rel="stylesheet" href="css/vistas.css" />
+        <!-- Antes de pintar: vista y momento del día, para que no parpadee. -->
+        <script src="js/tema-previo.js"></script>
     </head>
     <body>
-        <div class="fondo" aria-hidden="true"></div>
+        <!-- Fondo animado del mundo abierto (lo arma js/escenas.js). -->
+        <div class="escena" id="escena" aria-hidden="true"></div>
+        <div class="pantalla" id="pantalla" aria-hidden="true"></div>
 
         <!-- Barra de arriba: logo, nombre y botones. -->
         <header class="barra caja">
-            <a class="logo" href="#" aria-label="Inicio">
+            <a class="logo" href="#" aria-label="Volver al rincón (inicio)" data-sonido="boton">
                 <svg class="logo__dibujo" viewBox="0 0 64 64" aria-hidden="true">
                     <rect x="6" y="18" width="52" height="30" rx="15" class="logo__control" />
                     <rect x="15" y="29" width="12" height="4" rx="2" class="logo__cruz" />
@@ -75,19 +72,51 @@
                 </svg>
                 <span class="logo__textos">
                     <span class="logo__nombre" data-marca="nombre">Miguel Ángel Games</span>
-                    <span class="logo__lema" data-marca="lema">Juegos inventados por Miguel Ángel</span>
+                    <span class="logo__lema" id="logo-lema">Juegos inventados por Miguel Ángel</span>
                 </span>
             </a>
             <nav class="barra__botones" aria-label="Secciones">
-                <button type="button" class="boton-barra" data-abrir="sobre-mi">Sobre mí</button>
-                <button type="button" class="boton-barra" data-abrir="creditos">Créditos</button>
-                <button
-                    type="button"
-                    class="boton-barra boton-barra--icono"
-                    id="cambiar-tema"
-                    aria-label="Cambiar a modo día">
-                    <span aria-hidden="true">☀️</span>
+                <button type="button" class="boton-barra" id="ir-rincon" data-sonido="boton">🏠 Inicio</button>
+                <button type="button" class="boton-barra" data-abrir="sobre-mi" data-sonido="ventana">Sobre mí</button>
+                <button type="button" class="boton-barra" data-abrir="creditos" data-sonido="ventana">Créditos</button>
+                <button type="button" class="boton-barra boton-barra--tema" id="cambiar-tema" data-sonido="boton">
+                    <span class="tema__icono" aria-hidden="true">🌙</span>
+                    <span class="tema__texto" id="tema-texto">Auto</span>
                 </button>
+
+                <!-- Reproductor: música, volumen, pistas, MP3 propios y efectos. -->
+                <details class="radio" id="radio">
+                    <summary class="boton-barra radio__boton" aria-label="Música y sonidos" data-sonido="boton">
+                        <span class="radio__barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                        <span class="radio__titulo">Música</span>
+                    </summary>
+                    <div class="radio__panel caja">
+                        <p class="radio__sonando">
+                            Sonando: <strong id="radio-pista">Toca la página para empezar</strong>
+                        </p>
+                        <div class="radio__fila">
+                            <button type="button" class="boton-chico" id="radio-play">⏸ Pausa</button>
+                            <button type="button" class="boton-chico" id="radio-siguiente">⏭ Otra pista</button>
+                        </div>
+                        <label class="radio__campo">
+                            Pista
+                            <select id="radio-elegir"></select>
+                        </label>
+                        <label class="radio__campo">
+                            Volumen <span id="radio-volumen-valor">50 %</span>
+                            <input type="range" id="radio-volumen" min="0" max="100" step="1" />
+                        </label>
+                        <label class="boton-chico radio__importar">
+                            📁 Poner mi propio MP3
+                            <input type="file" accept="audio/*" multiple id="radio-mp3" class="oculto" />
+                        </label>
+                        <label class="radio__check">
+                            <input type="checkbox" id="radio-efectos" />
+                            Efectos al pasar y al tocar
+                        </label>
+                        <p class="radio__nota">Tus MP3 suenan solo en este navegador: no se suben a ningún lado.</p>
+                    </div>
+                </details>
             </nav>
         </header>
 
@@ -96,19 +125,25 @@
             <section class="vitrina caja" aria-label="Capturas del juego">
                 <div class="vitrina__marco">
                     <img class="vitrina__imagen" id="captura" alt="" width="1280" height="720" />
+                    <span class="vitrina__adorno" aria-hidden="true"></span>
                     <span class="vitrina__etiqueta" id="captura-texto"></span>
+                    <button type="button" class="vitrina__entrar boton-principal" id="vitrina-entrar" hidden>
+                        Entrar
+                    </button>
                     <button
                         type="button"
                         class="vitrina__flecha vitrina__flecha--izq"
                         id="anterior"
-                        aria-label="Captura anterior">
+                        aria-label="Captura anterior"
+                        data-sonido="flecha">
                         ‹
                     </button>
                     <button
                         type="button"
                         class="vitrina__flecha vitrina__flecha--der"
                         id="siguiente"
-                        aria-label="Captura siguiente">
+                        aria-label="Captura siguiente"
+                        data-sonido="flecha">
                         ›
                     </button>
                 </div>
@@ -131,7 +166,7 @@
                 <p class="ficha__nota" id="ficha-nota"></p>
             </section>
 
-            <!-- Cuadro alto de la derecha: lista de juegos. -->
+            <!-- Cuadro alto de la derecha: lista de juegos (cartuchos). -->
             <aside class="lista caja" aria-labelledby="lista-titulo">
                 <h2 class="lista__titulo" id="lista-titulo">
                     Mis juegos <span class="lista__cuenta" id="lista-cuenta"></span>
@@ -144,22 +179,96 @@
             <span>Hecho por <strong data-marca="autor">Miguel Ángel Luna Flores</strong> con ayuda de IA</span>
         </footer>
 
+        <!-- Bit, el robot ayudante: se disfraza según el mundo y da consejos al tocarlo. -->
+        <div class="robot" id="robot-zona">
+            <p class="robot__globo" id="robot-globo" role="status"></p>
+            <button
+                type="button"
+                class="robot__boton"
+                id="robot"
+                aria-label="Bit, el robot ayudante: tócalo para un consejo">
+                <svg class="robot__dibujo" viewBox="0 0 120 140" aria-hidden="true">
+                    <line x1="60" y1="22" x2="60" y2="8" class="robot__linea" />
+                    <circle cx="60" cy="7" r="6" class="robot__antena" />
+                    <rect x="22" y="22" width="76" height="58" rx="16" class="robot__cabeza" />
+                    <rect x="32" y="34" width="56" height="34" rx="10" class="robot__cara" />
+                    <circle cx="48" cy="50" r="6" class="robot__ojo" />
+                    <circle cx="72" cy="50" r="6" class="robot__ojo" />
+                    <path d="M50 60 Q60 67 70 60" class="robot__boca" />
+                    <rect x="34" y="84" width="52" height="40" rx="10" class="robot__cuerpo" />
+                    <circle cx="60" cy="102" r="7" class="robot__luz" />
+                    <rect x="16" y="90" width="14" height="26" rx="7" class="robot__brazo robot__brazo--izq" />
+                    <rect x="90" y="90" width="14" height="26" rx="7" class="robot__brazo robot__brazo--der" />
+                    <!-- Disfraces: el CSS muestra solo el del mundo abierto. -->
+                    <g class="disfraz disfraz--rincon">
+                        <path d="M84 20 L104 6 L108 12 L88 26 Z" class="disfraz__lapiz" />
+                        <path d="M104 6 L112 2 L108 12 Z" class="disfraz__punta" />
+                    </g>
+                    <g class="disfraz disfraz--nivel-cero">
+                        <rect x="88" y="40" width="26" height="16" rx="3" class="disfraz__oscuro" />
+                        <circle cx="114" cy="48" r="5" class="disfraz__rec" />
+                    </g>
+                    <g class="disfraz disfraz--tank-sniper">
+                        <path d="M18 34 Q60 -6 102 34 Z" class="disfraz__casco" />
+                        <rect x="14" y="31" width="92" height="7" rx="3" class="disfraz__casco-borde" />
+                    </g>
+                    <g class="disfraz disfraz--guerra-ferrosa">
+                        <rect x="28" y="38" width="64" height="22" rx="10" class="disfraz__gafas" />
+                        <circle cx="46" cy="49" r="7" class="disfraz__nucleo" />
+                        <circle cx="74" cy="49" r="7" class="disfraz__nucleo" />
+                    </g>
+                    <g class="disfraz disfraz--furia-de-palitos">
+                        <rect x="20" y="26" width="80" height="9" class="disfraz__vincha" />
+                        <path d="M98 28 L116 20 L112 34 Z" class="disfraz__vincha" />
+                    </g>
+                    <g class="disfraz disfraz--legiones-de-oro">
+                        <path d="M30 24 L34 4 L46 16 L60 0 L74 16 L86 4 L90 24 Z" class="disfraz__corona" />
+                        <circle cx="60" cy="14" r="3" class="disfraz__gema" />
+                    </g>
+                    <g class="disfraz disfraz--cancha-brava">
+                        <circle cx="100" cy="118" r="14" class="disfraz__pelota" />
+                        <path d="M100 110 l6 4 -2 7 h-8 l-2-7z" class="disfraz__parche" />
+                    </g>
+                    <g class="disfraz disfraz--fronteras-del-eco">
+                        <path d="M24 34 Q60 -4 96 34 Z" class="disfraz__yelmo" />
+                        <path d="M60 4 Q86 -6 92 16 Q76 6 60 12 Z" class="disfraz__penacho" />
+                    </g>
+                    <g class="disfraz disfraz--pulso-cubico">
+                        <path d="M16 50 Q16 12 60 12 Q104 12 104 50" class="disfraz__audifonos" />
+                        <rect x="8" y="42" width="16" height="24" rx="6" class="disfraz__almohadilla" />
+                        <rect x="96" y="42" width="16" height="24" rx="6" class="disfraz__almohadilla" />
+                    </g>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Cortina que cubre la pantalla un momento al entrar a otro mundo. -->
+        <div class="cortina" id="cortina" aria-hidden="true">
+            <span class="cortina__nombre" id="cortina-nombre"></span>
+            <span class="cortina__entrada" id="cortina-entrada"></span>
+        </div>
+
         <!-- Ventanas que se abren desde la barra. -->
         <dialog class="ventana caja" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
             <h2 id="sobre-mi-titulo">Sobre mí</h2>
             <div id="sobre-mi-texto"></div>
-            <button type="button" class="boton-principal" data-cerrar>¡Listo!</button>
+            <button type="button" class="boton-principal" data-cerrar data-sonido="boton">¡Listo!</button>
         </dialog>
         <dialog class="ventana caja" id="creditos" aria-labelledby="creditos-titulo">
             <h2 id="creditos-titulo">Créditos</h2>
             <dl class="creditos" id="creditos-lista"></dl>
-            <button type="button" class="boton-principal" data-cerrar>¡Listo!</button>
+            <button type="button" class="boton-principal" data-cerrar data-sonido="boton">¡Listo!</button>
         </dialog>
 
         <noscript><p class="sin-js">Esta página necesita JavaScript para mostrar los juegos.</p></noscript>
 
         <script src="js/marca.js"></script>
         <script src="js/juegos.js"></script>
+        <script src="js/audio.js"></script>
+        <script src="js/pistas.js"></script>
+        <script src="js/musica.js"></script>
+        <script src="js/sonidos.js"></script>
+        <script src="js/escenas.js"></script>
         <script src="js/app.js"></script>
     </body>
 </html>
