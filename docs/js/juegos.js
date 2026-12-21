@@ -154,4 +154,56 @@ window.JUEGOS = [
         ],
         descarga: "https://github.com/Max-Power-7/cancha-brava-descargas/releases/latest/download/CanchaBrava.exe",
     },
+    {
+        id: "fronteras-del-eco",
+        nombre: "Fronteras del Eco",
+        genero: "Estrategia en tiempo real · 2D",
+        version: "0.11.3",
+        color: "#6fa8ff",
+        resumen:
+            "Estrategia de fantasía en tiempo real: elige entre cuatro razas, junta oro, madera y piedra, levanta tu base y arma un ejército con héroes para derribar la de tu rival. Cada raza construye a su manera.",
+        destacados: [
+            "4 razas: Humanos, Orcos, No Muertos y Silvanos, con edificios y tropas propios",
+            "Partidas contra la CPU, de 1 contra 1 hasta 2 contra 2",
+            "Héroes que suben de nivel y usan habilidades como curar o el grito de guerra",
+            "Criaturas neutrales con botín, como gólems y trols",
+        ],
+        nota: "Inspirado en los juegos de estrategia de fantasía clásicos; razas, nombres y arte son propios.",
+        capturas: [
+            {
+                src: "img/juegos/fronteras-del-eco/portada.jpg",
+                texto: "La portada: Corona del Alba contra Clanes de la Ceniza",
+            },
+            { src: "img/juegos/fronteras-del-eco/base.jpg", texto: "Campesinos levantando la base humana" },
+            { src: "img/juegos/fronteras-del-eco/orcos.jpg", texto: "El caudillo orco y su grito de guerra" },
+            { src: "img/juegos/fronteras-del-eco/heroe.jpg", texto: "El Campeón del Alba curando con la Luz del Alba" },
+            { src: "img/juegos/fronteras-del-eco/golem.jpg", texto: "Un gólem de piedra que guarda su botín" },
+        ],
+        descarga:
+            "https://github.com/Max-Power-7/fronteras-del-eco-descargas/releases/latest/download/FronterasDelEco.exe",
+    },
+    {
+        id: "pulso-cubico",
+        nombre: "Pulso Cúbico",
+        genero: "Plataformas rítmicas · 2D",
+        version: "0.1.2",
+        color: "#3fe6ff",
+        resumen:
+            "Plataformas rítmicas de un solo botón: tu cubo corre solo y tienes que saltar pinchos, sierras y bloques al compás de la música. Cambia a nave, bola, ovni u onda en medio del nivel.",
+        destacados: [
+            "5 modos: cubo, nave, bola, ovni y onda, con gravedad invertida",
+            "5 niveles con su propia canción, más un nivel aleatorio",
+            "Modo práctica con puntos de control",
+            "Personaliza tu cubo: 8 formas, 12 colores, brillo y estela",
+        ],
+        nota: "Inspirado en los juegos de plataformas rítmicas; niveles, arte y música son originales.",
+        capturas: [
+            { src: "img/juegos/pulso-cubico/titulo.jpg", texto: "La pantalla de título" },
+            { src: "img/juegos/pulso-cubico/nave.jpg", texto: "En modo nave por Ritmo Neón" },
+            { src: "img/juegos/pulso-cubico/onda.jpg", texto: "En modo onda por Onda Cósmica" },
+            { src: "img/juegos/pulso-cubico/ovni.jpg", texto: "En modo ovni por Caos Total" },
+            { src: "img/juegos/pulso-cubico/personalizar.jpg", texto: "Personaliza la forma y los colores" },
+        ],
+        descarga: "https://github.com/Max-Power-7/pulso-cubico-descargas/releases/latest/download/PulsoCubico.exe",
+    },
 ];
