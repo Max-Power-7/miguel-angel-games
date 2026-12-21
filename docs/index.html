@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <!-- El título y la descripción repiten los de js/marca.js para quien no ejecuta JavaScript (buscadores). -->
+        <title>Miguel Ángel Games</title>
+        <meta
+            name="claude:search"
+            content="Vitrina web de videojuegos hechos en casa: terror, tanques, disparos, peleas y estrategia. Se elige un juego de la lista y se ven sus capturas grandes, su resumen y lo que tiene de especial. Estilo de menú de videojuego con cajas de borde grueso, modo noche y modo día. Parecido a la página de una tienda de juegos o al portafolio de un estudio indie." />
+        <meta
+            name="description"
+            content="Juegos inventados por Miguel Ángel: terror, tanques, disparos, peleas y estrategia." />
+        <meta name="theme-color" content="#0b1424" />
+        <link rel="canonical" href="https://max-power-7.github.io/miguel-angel-games/" />
+
+        <!--
+            Vista previa al compartir (WhatsApp, Facebook, X, Discord). Va escrita en el HTML porque los
+            rastreadores no ejecutan JavaScript. Las direcciones son absolutas de producción; si cambia la
+            dirección, actualizarlas aquí. La imagen sale de npm run compartir; ?v= se sube al regenerarla.
+        -->
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="es_LA" />
+        <meta property="og:site_name" content="Miguel Ángel Games" />
+        <meta property="og:title" content="Miguel Ángel Games" />
+        <meta
+            property="og:description"
+            content="Juegos inventados por Miguel Ángel: terror, tanques, disparos, peleas y estrategia." />
+        <meta property="og:url" content="https://max-power-7.github.io/miguel-angel-games/" />
+        <meta property="og:image" content="https://max-power-7.github.io/miguel-angel-games/img/compartir.jpg?v=1" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+            property="og:image:alt"
+            content="Miguel Ángel Games: portadas de Nivel Cero, Tank Sniper, Vigías y Furia de Palitos" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Miguel Ángel Games" />
+        <meta
+            name="twitter:description"
+            content="Juegos inventados por Miguel Ángel: terror, tanques, disparos, peleas y estrategia." />
+        <meta name="twitter:image" content="https://max-power-7.github.io/miguel-angel-games/img/compartir.jpg?v=1" />
+        <link rel="icon" href="img/icono.svg" type="image/svg+xml" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap"
+            rel="stylesheet" />
+        <link rel="stylesheet" href="css/estilos.css" />
+        <!-- Antes de pintar: se aplica el tema guardado para que no parpadee. -->
+        <script>
+            try {
+                const tema = localStorage.getItem("tema");
+                if (tema) document.documentElement.dataset.theme = tema;
+            } catch {
+                /* Sin almacenamiento: se usa el tema del sistema. */
+            }
+        </script>
+    </head>
+    <body>
+        <div class="fondo" aria-hidden="true"></div>
+
+        <!-- Barra de arriba: logo, nombre y botones. -->
+        <header class="barra caja">
+            <a class="logo" href="#" aria-label="Inicio">
+                <svg class="logo__dibujo" viewBox="0 0 64 64" aria-hidden="true">
+                    <rect x="6" y="18" width="52" height="30" rx="15" class="logo__control" />
+                    <rect x="15" y="29" width="12" height="4" rx="2" class="logo__cruz" />
+                    <rect x="19" y="25" width="4" height="12" rx="2" class="logo__cruz" />
+                    <circle cx="42" cy="28" r="3.5" class="logo__boton logo__boton--a" />
+                    <circle cx="49" cy="34" r="3.5" class="logo__boton logo__boton--b" />
+                    <path
+                        d="M32 4 l2.6 5.4 5.9.8-4.3 4.1 1 5.8L32 17.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"
+                        class="logo__estrella" />
+                </svg>
+                <span class="logo__textos">
+                    <span class="logo__nombre" data-marca="nombre">Miguel Ángel Games</span>
+                    <span class="logo__lema" data-marca="lema">Juegos inventados por Miguel Ángel</span>
+                </span>
+            </a>
+            <nav class="barra__botones" aria-label="Secciones">
+                <button type="button" class="boton-barra" data-abrir="sobre-mi">Sobre mí</button>
+                <button type="button" class="boton-barra" data-abrir="creditos">Créditos</button>
+                <button
+                    type="button"
+                    class="boton-barra boton-barra--icono"
+                    id="cambiar-tema"
+                    aria-label="Cambiar a modo día">
+                    <span aria-hidden="true">☀️</span>
+                </button>
+            </nav>
+        </header>
+
+        <main class="escenario">
+            <!-- Cuadro de la izquierda: capturas grandes del juego elegido. -->
+            <section class="vitrina caja" aria-label="Capturas del juego">
+                <div class="vitrina__marco">
+                    <img class="vitrina__imagen" id="captura" alt="" width="1280" height="720" />
+                    <span class="vitrina__etiqueta" id="captura-texto"></span>
+                    <button
+                        type="button"
+                        class="vitrina__flecha vitrina__flecha--izq"
+                        id="anterior"
+                        aria-label="Captura anterior">
+                        ‹
+                    </button>
+                    <button
+                        type="button"
+                        class="vitrina__flecha vitrina__flecha--der"
+                        id="siguiente"
+                        aria-label="Captura siguiente">
+                        ›
+                    </button>
+                </div>
+                <div class="vitrina__miniaturas" id="miniaturas" role="group" aria-label="Elegir captura"></div>
+            </section>
+
+            <!-- Barra de abajo a la izquierda: ficha del juego elegido. -->
+            <section class="ficha caja" aria-live="polite" aria-labelledby="ficha-nombre">
+                <div class="ficha__cabecera">
+                    <h1 class="ficha__nombre" id="ficha-nombre"></h1>
+                    <span class="ficha__version" id="ficha-version"></span>
+                </div>
+                <p class="ficha__genero" id="ficha-genero"></p>
+                <p class="ficha__resumen" id="ficha-resumen"></p>
+                <ul class="ficha__destacados" id="ficha-destacados"></ul>
+                <div class="ficha__acciones">
+                    <a class="boton-principal" id="ficha-descarga" href="#">Descargar</a>
+                    <span class="ficha__aviso" id="ficha-aviso"></span>
+                </div>
+                <p class="ficha__nota" id="ficha-nota"></p>
+            </section>
+
+            <!-- Cuadro alto de la derecha: lista de juegos. -->
+            <aside class="lista caja" aria-labelledby="lista-titulo">
+                <h2 class="lista__titulo" id="lista-titulo">
+                    Mis juegos <span class="lista__cuenta" id="lista-cuenta"></span>
+                </h2>
+                <ul class="lista__juegos" id="lista"></ul>
+            </aside>
+        </main>
+
+        <footer class="pie">
+            <span>Hecho por <strong data-marca="autor">Miguel Ángel Luna Flores</strong> con ayuda de IA</span>
+        </footer>
+
+        <!-- Ventanas que se abren desde la barra. -->
+        <dialog class="ventana caja" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
+            <h2 id="sobre-mi-titulo">Sobre mí</h2>
+            <div id="sobre-mi-texto"></div>
+            <button type="button" class="boton-principal" data-cerrar>¡Listo!</button>
+        </dialog>
+        <dialog class="ventana caja" id="creditos" aria-labelledby="creditos-titulo">
+            <h2 id="creditos-titulo">Créditos</h2>
+            <dl class="creditos" id="creditos-lista"></dl>
+            <button type="button" class="boton-principal" data-cerrar>¡Listo!</button>
+        </dialog>
+
+        <noscript><p class="sin-js">Esta página necesita JavaScript para mostrar los juegos.</p></noscript>
+
+        <script src="js/marca.js"></script>
+        <script src="js/juegos.js"></script>
+        <script src="js/app.js"></script>
+    </body>
+</html>

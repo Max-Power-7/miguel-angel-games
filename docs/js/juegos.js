@@ -1,0 +1,133 @@
+/**
+ * Catálogo de juegos que muestra la web, en el orden de la lista.
+ *
+ * Cada juego tiene:
+ * - `id`: nombre de su carpeta en `juegos/` del workspace (también se usa en la dirección, por ejemplo `#tank-sniper`);
+ * - `color`: color de acento de su ficha (borde, botones y marca en la lista);
+ * - `capturas`: imágenes de `img/juegos/<id>/`, la primera es la portada; salen de `npm run capturas`;
+ * - `descarga`: dirección del instalador o `null` mientras no haya una descarga pública.
+ *
+ * Los datos salieron del README de cada juego; al publicar una versión nueva, actualizar `version` y `destacados`.
+ */
+window.JUEGOS = [
+    {
+        id: "nivel-cero",
+        nombre: "Nivel Cero",
+        genero: "Terror · Primera persona 3D",
+        version: "0.23.0",
+        color: "#e3c95a",
+        resumen:
+            "Caes a través del suelo y despiertas en los Backrooms: pasillos amarillos infinitos, el zumbido de las luces y la Bacteria buscándote. Todo se ve como una vieja cinta VHS.",
+        destacados: [
+            "Más de 10 niveles: Nivel 0, estacionamiento, túneles, Poolrooms, el pueblo, la casa de Kitty…",
+            "Guarda tu partida y continúa cuando quieras",
+            "Juega en red con hasta 4 amigos",
+            "SKIN: más de 260 prendas para vestir a tu personaje",
+        ],
+        nota: "Basado en la creepypasta colaborativa de los Backrooms (licencia CC BY-SA).",
+        capturas: [
+            { src: "img/juegos/nivel-cero/pasillo.jpg", texto: "Los pasillos amarillos del Nivel 0" },
+            { src: "img/juegos/nivel-cero/bacteria.jpg", texto: "La Bacteria al fondo del pasillo" },
+            { src: "img/juegos/nivel-cero/tuneles.jpg", texto: "Los túneles calientes del Nivel 2" },
+            { src: "img/juegos/nivel-cero/pueblo-noche.jpg", texto: "El pueblo del Nivel 94 de noche" },
+            { src: "img/juegos/nivel-cero/poolrooms.jpg", texto: "Los Poolrooms y su túnel de salida" },
+        ],
+        descarga: null,
+    },
+    {
+        id: "tank-sniper",
+        nombre: "Tank Sniper",
+        genero: "Tanques · Francotirador 3D",
+        version: "0.4.2",
+        color: "#f29a4a",
+        resumen:
+            "Desde una loma sobre un valle enorme, apunta con la mira de tu tanque y destruye torres, casas con soldados, tanques y helicópteros. O baja con el tanque y pelea de cerca.",
+        destacados: [
+            "Campaña de 8 misiones, cada una con su hora del día y su clima",
+            "Mira de hasta 16 aumentos con visión térmica",
+            "Aliados que pelean a tu lado: torres, trincheras y tanques",
+            "Modo Supervivencia con oleadas sin fin y récord",
+        ],
+        nota: null,
+        capturas: [
+            { src: "img/juegos/tank-sniper/titulo.jpg", texto: "Título de Tank Sniper al atardecer" },
+            { src: "img/juegos/tank-sniper/helicoptero.jpg", texto: "Combate contra un helicóptero" },
+            { src: "img/juegos/tank-sniper/mira.jpg", texto: "La mira a 10 aumentos" },
+            { src: "img/juegos/tank-sniper/termica.jpg", texto: "Visión térmica de la mira" },
+            { src: "img/juegos/tank-sniper/conduciendo.jpg", texto: "Conduciendo el tanque por el valle" },
+        ],
+        descarga: null,
+    },
+    {
+        id: "guerra-ferrosa",
+        nombre: "Vigías: Guerra Ferrosa",
+        genero: "Shooter · Primera persona 3D",
+        version: "0.10.0",
+        color: "#ff7a2f",
+        resumen:
+            "Eres un Vigía y defiendes Ciudad Bastión de la Colmena Ferrosa: miles de criaturas de chatarra con un núcleo naranja. Atúrdelas y jala la palanca de su núcleo para destruirlas.",
+        destacados: [
+            "Hordas de hasta 2000 criaturas en la ciudad",
+            "Titanes gigantes de 15 metros y el helicóptero Halcón",
+            "Modo Asalto a la Colmena contra la Torre Núcleo",
+            "Cooperativo en red de 1 a 5 jugadores",
+        ],
+        nota: null,
+        capturas: [
+            { src: "img/juegos/guerra-ferrosa/titulo.jpg", texto: "Título de Vigías: Guerra Ferrosa" },
+            { src: "img/juegos/guerra-ferrosa/horda.jpg", texto: "La horda llega por la calle" },
+            { src: "img/juegos/guerra-ferrosa/nucleo.jpg", texto: "Un núcleo de la Colmena explota" },
+            { src: "img/juegos/guerra-ferrosa/laser.jpg", texto: "Láseres en la ciudad de noche" },
+            { src: "img/juegos/guerra-ferrosa/helicoptero.jpg", texto: "Volando el helicóptero Halcón" },
+        ],
+        descarga: null,
+    },
+    {
+        id: "furia-de-palitos",
+        nombre: "Furia de Palitos",
+        genero: "Peleas arcade 2D",
+        version: "0.14.1",
+        color: "#ff5468",
+        resumen:
+            "Peleas de hombres de palitos con siete luchadores, cada uno con su elemento: fuego, rayo, sombra, hielo, veneno, cuchillas y espada sagrada.",
+        destacados: [
+            "7 luchadores con 3 especiales y 1 súper cada uno",
+            "10 escenarios: dojo, cine, Egipto, prehistoria, tejado…",
+            "Todos contra todos: 4 luchadores a la vez",
+            "Juega contra la CPU, con un amigo o en red hasta 4 PC",
+        ],
+        nota: null,
+        capturas: [
+            { src: "img/juegos/furia-de-palitos/titulo.jpg", texto: "Título de Furia de Palitos" },
+            { src: "img/juegos/furia-de-palitos/angel.jpg", texto: "El súper de Ángel" },
+            { src: "img/juegos/furia-de-palitos/toxina.jpg", texto: "El súper de Toxina" },
+            { src: "img/juegos/furia-de-palitos/egipto.jpg", texto: "Pelea en el escenario de Egipto" },
+            { src: "img/juegos/furia-de-palitos/seleccion.jpg", texto: "Selección de luchador" },
+        ],
+        descarga: null,
+    },
+    {
+        id: "legiones-de-oro",
+        nombre: "Legiones de Oro",
+        genero: "Estrategia arcade 2D",
+        version: "0.9.0",
+        color: "#ffc23d",
+        resumen:
+            "Mina oro, invoca guerreros con armadura y defiende tu castillo mientras intentas destruir el del rival. Todo pasa en un solo carril.",
+        destacados: [
+            "6 modos de juego, con titanes y una tribu salvaje",
+            "Modo zombis infinito con un jefe cada 5 oleadas",
+            "Diamantes para comprar mejoras y una muralla de arqueros",
+            "En 5 idiomas y online para 2 jugadores",
+        ],
+        nota: null,
+        capturas: [
+            { src: "img/juegos/legiones-de-oro/menu.jpg", texto: "Menú de Legiones de Oro al atardecer" },
+            { src: "img/juegos/legiones-de-oro/batalla.jpg", texto: "Batalla entre dos castillos" },
+            { src: "img/juegos/legiones-de-oro/zombis.jpg", texto: "El modo zombis de noche" },
+            { src: "img/juegos/legiones-de-oro/guerreros.jpg", texto: "Galería de guerreros" },
+            { src: "img/juegos/legiones-de-oro/mejoras.jpg", texto: "Las mejoras que se compran con diamantes" },
+        ],
+        descarga: null,
+    },
+];
