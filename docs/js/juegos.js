@@ -32,7 +32,7 @@ window.JUEGOS = [
             { src: "img/juegos/nivel-cero/pueblo-noche.jpg", texto: "El pueblo del Nivel 94 de noche" },
             { src: "img/juegos/nivel-cero/poolrooms.jpg", texto: "Los Poolrooms y su túnel de salida" },
         ],
-        descarga: null,
+        descarga: "https://github.com/Max-Power-7/nivel-cero-descargas/releases/latest/download/NivelCero.exe",
     },
     {
         id: "tank-sniper",
@@ -56,7 +56,7 @@ window.JUEGOS = [
             { src: "img/juegos/tank-sniper/termica.jpg", texto: "Visión térmica de la mira" },
             { src: "img/juegos/tank-sniper/conduciendo.jpg", texto: "Conduciendo el tanque por el valle" },
         ],
-        descarga: null,
+        descarga: "https://github.com/Max-Power-7/tank-sniper-descargas/releases/latest/download/TankSniper.exe",
     },
     {
         id: "guerra-ferrosa",
@@ -80,7 +80,7 @@ window.JUEGOS = [
             { src: "img/juegos/guerra-ferrosa/laser.jpg", texto: "Láseres en la ciudad de noche" },
             { src: "img/juegos/guerra-ferrosa/helicoptero.jpg", texto: "Volando el helicóptero Halcón" },
         ],
-        descarga: null,
+        descarga: "https://github.com/Max-Power-7/guerra-ferrosa-descargas/releases/latest/download/GuerraFerrosa.exe",
     },
     {
         id: "furia-de-palitos",
@@ -104,7 +104,8 @@ window.JUEGOS = [
             { src: "img/juegos/furia-de-palitos/egipto.jpg", texto: "Pelea en el escenario de Egipto" },
             { src: "img/juegos/furia-de-palitos/seleccion.jpg", texto: "Selección de luchador" },
         ],
-        descarga: null,
+        descarga:
+            "https://github.com/Max-Power-7/furia-de-palitos-descargas/releases/latest/download/FuriaDePalitos.exe",
     },
     {
         id: "legiones-de-oro",
@@ -128,7 +129,7 @@ window.JUEGOS = [
             { src: "img/juegos/legiones-de-oro/guerreros.jpg", texto: "Galería de guerreros" },
             { src: "img/juegos/legiones-de-oro/mejoras.jpg", texto: "Las mejoras que se compran con diamantes" },
         ],
-        descarga: null,
+        descarga: "https://github.com/Max-Power-7/legiones-de-oro-descargas/releases/latest/download/LegionesDeOro.exe",
     },
     {
         id: "cancha-brava",
