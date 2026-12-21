@@ -14,7 +14,7 @@ window.JUEGOS = [
         id: "nivel-cero",
         nombre: "Nivel Cero",
         genero: "Terror · Primera persona 3D",
-        version: "0.23.0",
+        version: "0.28.6",
         color: "#e3c95a",
         resumen:
             "Caes a través del suelo y despiertas en los Backrooms: pasillos amarillos infinitos, el zumbido de las luces y la Bacteria buscándote. Todo se ve como una vieja cinta VHS.",
@@ -38,7 +38,7 @@ window.JUEGOS = [
         id: "tank-sniper",
         nombre: "Tank Sniper",
         genero: "Tanques · Francotirador 3D",
-        version: "0.4.2",
+        version: "0.6.1",
         color: "#f29a4a",
         resumen:
             "Desde una loma sobre un valle enorme, apunta con la mira de tu tanque y destruye torres, casas con soldados, tanques y helicópteros. O baja con el tanque y pelea de cerca.",
@@ -62,7 +62,7 @@ window.JUEGOS = [
         id: "guerra-ferrosa",
         nombre: "Vigías: Guerra Ferrosa",
         genero: "Shooter · Primera persona 3D",
-        version: "0.10.0",
+        version: "0.40.1",
         color: "#ff7a2f",
         resumen:
             "Eres un Vigía y defiendes Ciudad Bastión de la Colmena Ferrosa: miles de criaturas de chatarra con un núcleo naranja. Atúrdelas y jala la palanca de su núcleo para destruirlas.",
@@ -86,7 +86,7 @@ window.JUEGOS = [
         id: "furia-de-palitos",
         nombre: "Furia de Palitos",
         genero: "Peleas arcade 2D",
-        version: "0.14.1",
+        version: "0.16.1",
         color: "#ff5468",
         resumen:
             "Peleas de hombres de palitos con siete luchadores, cada uno con su elemento: fuego, rayo, sombra, hielo, veneno, cuchillas y espada sagrada.",
@@ -110,7 +110,7 @@ window.JUEGOS = [
         id: "legiones-de-oro",
         nombre: "Legiones de Oro",
         genero: "Estrategia arcade 2D",
-        version: "0.9.0",
+        version: "0.11.1",
         color: "#ffc23d",
         resumen:
             "Mina oro, invoca guerreros con armadura y defiende tu castillo mientras intentas destruir el del rival. Todo pasa en un solo carril.",
@@ -129,5 +129,29 @@ window.JUEGOS = [
             { src: "img/juegos/legiones-de-oro/mejoras.jpg", texto: "Las mejoras que se compran con diamantes" },
         ],
         descarga: null,
+    },
+    {
+        id: "cancha-brava",
+        nombre: "Cancha Brava",
+        genero: "Fútbol de arena · Tercera persona 3D",
+        version: "0.3.2",
+        color: "#5ef08f",
+        resumen:
+            "Fútbol de arena en tercera persona: manejas a un solo futbolista con la cámara detrás del hombro en un 5 contra 5 contra bots. La cancha está cerrada por paredes donde la pelota rebota, así que el partido casi nunca se detiene.",
+        destacados: [
+            "Tiro con barra de potencia, efecto y línea de trayectoria con la física real",
+            "Pases rasos o por alto, tres regates y barridas",
+            "Ataja tú: cambia a arquero cuando quieras y estírate a los costados",
+            "Arena sin pausas o reglas clásicas, con tres dificultades",
+        ],
+        nota: "Equipos, estadio y patrocinadores inventados: no usa clubes ni futbolistas reales.",
+        capturas: [
+            { src: "img/juegos/cancha-brava/estadio.jpg", texto: "La intro sobre el estadio" },
+            { src: "img/juegos/cancha-brava/partido.jpg", texto: "El saque, con la cámara detrás del hombro" },
+            { src: "img/juegos/cancha-brava/tiro.jpg", texto: "Cargando un tiro con efecto y su trayectoria" },
+            { src: "img/juegos/cancha-brava/arquero.jpg", texto: "De arquero, estirándose al costado" },
+            { src: "img/juegos/cancha-brava/bots.jpg", texto: "Un partido de bots para mirar" },
+        ],
+        descarga: "https://github.com/Max-Power-7/cancha-brava-descargas/releases/latest/download/CanchaBrava.exe",
     },
 ];
