@@ -137,7 +137,7 @@ window.JUEGOS = [
         id: "legiones-de-oro",
         nombre: "Legiones de Oro",
         genero: "Estrategia arcade 2D",
-        version: "0.11.1",
+        version: "0.12.0",
         color: "#ffc23d",
         entrada: "¡A LA CARGA!",
         frases: [
@@ -151,7 +151,7 @@ window.JUEGOS = [
             "6 modos de juego, con titanes y una tribu salvaje",
             "Modo zombis infinito con un jefe cada 5 oleadas",
             "Diamantes para comprar mejoras y una muralla de arqueros",
-            "En 5 idiomas y online para 2 jugadores",
+            "En 5 idiomas y para 2 jugadores en red, con búsqueda de salas",
         ],
         nota: null,
         capturas: [
