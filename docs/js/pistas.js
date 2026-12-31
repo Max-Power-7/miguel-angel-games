@@ -418,4 +418,54 @@ window.PISTAS = [
         },
         orden: ["A", "B", "B", "C", "B", "A"],
     },
+    {
+        id: "ascensor-de-anomalias",
+        nombre: "Quince pisos abajo",
+        bpm: 84,
+        raiz: 48,
+        escala: "frigio",
+        kit: {
+            motor: { inst: "tambor", f: 48, v: 0.4, d: 0.5 },
+            cadena: { inst: "metal", f: 520, v: 0.035, d: 0.35 },
+            rele: { inst: "ruido", tipo: "bandpass", f: 2600, q: 7, v: 0.07, d: 0.03 },
+        },
+        instrumentos: {
+            bajo: { inst: "tono", onda: "triangle", oct: -1, v: 0.18, a: 0.04, corte: 500 },
+            // Musiquita de ascensor, pero con la caja un poco desafinada.
+            melodia: { inst: "campana", oct: 1, v: 0.085, d: 1.1, desafinada: true },
+            arpegio: { inst: "punteo", oct: 0, v: 0.045, d: 0.3 },
+            colchon: { inst: "colchon", oct: 0, v: 0.022, onda: "triangle", corte: 900, a: 1.2 },
+        },
+        // El motor del ascensor, siempre bajando.
+        capas: [
+            { tipo: "tono", f: 55, onda: "sine", v: 0.09, lfo: 0.2, lfoCantidad: 0.4 },
+            { tipo: "ruido", f: 260, filtro: "lowpass", v: 0.03, lfo: 0.08 },
+        ],
+        secciones: {
+            A: {
+                acordes: [0, 5, 3, 1],
+                bateria: { motor: "x.......x.......", rele: "....x.......x..." },
+                bajo: "x---..5-x---..o.",
+                melodia: "x..x--..x.x-....",
+                arpegio: "",
+                colchon: true,
+            },
+            B: {
+                acordes: [3, 5, 1, 0],
+                bateria: { motor: "x.....x.x.......", rele: "..x...x...x...x.", cadena: "............x..." },
+                bajo: "x-..x-..x-..5-..",
+                melodia: "x-x-..x-....x---",
+                arpegio: "x...x...x...x...",
+                colchon: true,
+            },
+            C: {
+                acordes: [0, 1, 0, 1],
+                bateria: { rele: "x...............", cadena: "........x......." },
+                bajo: "x---------------",
+                melodia: "......x---......",
+                colchon: true,
+            },
+        },
+        orden: ["A", "B", "A", "C", "B", "C"],
+    },
 ];

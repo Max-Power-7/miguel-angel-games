@@ -2076,6 +2076,303 @@
 }
 
 /* ======================================================================
+   Ascensor de Anomalías: cabina de metal oxidado y el pasillo del otro lado
+   ====================================================================== */
+:root[data-vista="ascensor-de-anomalias"] {
+    --fondo: #7d9c8f;
+    --caja: #d8d5c8;
+    --caja-2: #c4c0b1;
+    --tinta: #26231d;
+    --suave: #57524a;
+    --borde: #4a453c;
+    --borde-ancho: 3px;
+    --radio: 5px;
+    --sombra: inset 0 0 0 2px rgba(255, 255, 255, 0.25), 0 12px 28px rgba(20, 14, 8, 0.45);
+    --resalte: #efe9d2;
+    --remache: #8d867a;
+    --f-titulo: "Bungee", sans-serif;
+    --f-texto: "Nunito", system-ui, sans-serif;
+    --titulo-sombra: 2px 2px 0 rgba(179, 38, 30, 0.45);
+    --boton: #c62a20;
+    --boton-tinta: #fff6e6;
+    --boton-borde: #4d0f0b;
+    --boton-sombra: 0 5px 0 #4d0f0b;
+    --boton-radio: 999px;
+    --vineta: "▼";
+    --globo: #efe9d2;
+    --globo-tinta: #26231d;
+    --linea: #26231d;
+    --color-navegador: #7d9c8f;
+    --a-pared: #9dbcae;
+    --a-techo: #cfd3c4;
+    --a-suelo: #8b9a92;
+    --a-fondo: #35463f;
+    --a-hoja: #aaa598;
+    color-scheme: light;
+}
+
+:root[data-vista="ascensor-de-anomalias"][data-tema="tarde"] {
+    --fondo: #8a4a34;
+    --caja: #cbbda4;
+    --caja-2: #b8a88c;
+    --color-navegador: #8a4a34;
+    --a-pared: #b0573d;
+    --a-techo: #c9906a;
+    --a-suelo: #7c3a29;
+    --a-fondo: #34130d;
+    --a-hoja: #94826c;
+}
+
+:root[data-vista="ascensor-de-anomalias"][data-tema="noche"] {
+    --fondo: #1a0d0c;
+    --caja: #2b2725;
+    --caja-2: #1f1c1b;
+    --tinta: #f3ead6;
+    --suave: #b9ac98;
+    --borde: #6b5f52;
+    --resalte: #453b36;
+    --globo: #2b2725;
+    --globo-tinta: #f3ead6;
+    --linea: #f3ead6;
+    --color-navegador: #1a0d0c;
+    --a-pared: #5c1a17;
+    --a-techo: #3a2420;
+    --a-suelo: #33100e;
+    --a-fondo: #070303;
+    --a-hoja: #3b3531;
+    color-scheme: dark;
+}
+
+:root[data-vista="ascensor-de-anomalias"][data-tema="tarde"] .pie {
+    color: #ffe9d0;
+}
+
+/* Chapa cepillada con óxido en las esquinas. */
+:root[data-vista="ascensor-de-anomalias"] .escenario > .caja,
+:root[data-vista="ascensor-de-anomalias"] .barra {
+    background: radial-gradient(ellipse at 0 100%, rgba(150, 70, 25, 0.28), transparent 32%),
+        radial-gradient(ellipse at 100% 0, rgba(150, 70, 25, 0.22), transparent 28%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 4px),
+        linear-gradient(180deg, var(--caja), var(--caja-2));
+}
+
+:root[data-vista="ascensor-de-anomalias"] .ficha__nombre {
+    letter-spacing: 0.01em;
+}
+
+.a-pared {
+    fill: var(--a-pared);
+}
+
+.a-techo {
+    fill: var(--a-techo);
+}
+
+.a-suelo {
+    fill: var(--a-suelo);
+}
+
+.a-fondo {
+    fill: var(--a-fondo);
+}
+
+.a-junta {
+    fill: none;
+    stroke: rgba(0, 0, 0, 0.16);
+    stroke-width: 3;
+}
+
+.a-lampara {
+    fill: #fff3cf;
+    filter: drop-shadow(0 0 40px rgba(255, 226, 150, 0.9));
+    animation: parpadeo-tubo 8s steps(1) infinite;
+}
+
+/* La visita: de día parece una persona; de noche se le ven los ojos y la sonrisa. */
+.a-visita {
+    fill: #2a2a2c;
+    animation: visita 16s ease-in-out infinite;
+}
+
+.a-brazo {
+    fill: none;
+    stroke: #2a2a2c;
+    stroke-width: 12;
+    stroke-linecap: round;
+}
+
+.a-ojo,
+.a-sonrisa {
+    display: none;
+    fill: #ffd76a;
+}
+
+.a-sonrisa {
+    fill: none;
+    stroke: #ffd76a;
+    stroke-width: 3;
+}
+
+:root[data-tema="noche"] .a-visita,
+:root[data-tema="noche"] .a-brazo {
+    fill: #0b0505;
+    stroke: #0b0505;
+}
+
+:root[data-tema="noche"] .a-brazo {
+    fill: none;
+}
+
+:root[data-tema="noche"] .a-visita .a-ojo,
+:root[data-tema="noche"] .a-visita .a-sonrisa {
+    display: inline;
+}
+
+:root[data-tema="noche"] .a-ojo {
+    stroke: none;
+}
+
+:root[data-tema="noche"] .a-sonrisa {
+    stroke: #ffd76a;
+}
+
+.a-cabeza {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: ladear 8s steps(1) infinite;
+}
+
+@keyframes visita {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 1000px 0;
+    }
+}
+
+@keyframes ladear {
+    0%,
+    100% {
+        rotate: 0deg;
+    }
+    70% {
+        rotate: 24deg;
+    }
+    78% {
+        rotate: -14deg;
+    }
+    80% {
+        rotate: 24deg;
+    }
+    90% {
+        rotate: 0deg;
+    }
+}
+
+/* Las dos hojas de la puerta: se cierran un momento y se vuelven a abrir en el piso siguiente. */
+.a-hoja rect {
+    fill: var(--a-hoja);
+}
+
+.a-hoja line {
+    stroke: rgba(0, 0, 0, 0.2);
+    stroke-width: 4;
+}
+
+.a-hoja .a-goma {
+    fill: #171412;
+}
+
+.a-hoja--izq {
+    animation: hoja-izq 24s ease-in-out infinite;
+}
+
+.a-hoja--der {
+    animation: hoja-der 24s ease-in-out infinite;
+}
+
+@keyframes hoja-izq {
+    0%,
+    82%,
+    100% {
+        translate: 0 0;
+    }
+    88%,
+    94% {
+        translate: 738px 0;
+    }
+}
+
+@keyframes hoja-der {
+    0%,
+    82%,
+    100% {
+        translate: 0 0;
+    }
+    88%,
+    94% {
+        translate: -738px 0;
+    }
+}
+
+/* Indicador de piso: un número por cada vuelta de las puertas. Va en el margen izquierdo; si no hay margen, no se ve. */
+.indicador {
+    position: absolute;
+    left: 2px;
+    top: 45%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 31px;
+    padding: 5px 0;
+    border: 2px solid #4a453c;
+    border-radius: 5px;
+    background: #120c08;
+    color: #ff8a2a;
+    font:
+        0.95rem/1 "Bungee",
+        sans-serif;
+    text-shadow: 0 0 10px rgba(255, 120, 30, 0.8);
+}
+
+@media (min-width: 1400px) {
+    .indicador {
+        display: flex;
+    }
+}
+
+.indicador__flecha {
+    font-size: 0.7rem;
+    animation: titilar 1.4s steps(2) infinite;
+}
+
+.indicador__visor {
+    height: 0.95rem;
+    overflow: hidden;
+}
+
+.indicador__tira {
+    display: block;
+    animation: bajar-pisos 384s steps(16) infinite;
+}
+
+.indicador__tira b {
+    display: block;
+    height: 0.95rem;
+    text-align: center;
+    font-weight: 400;
+}
+
+@keyframes bajar-pisos {
+    to {
+        translate: 0 -100%;
+    }
+}
+
+/* ======================================================================
    Cortinas de entrada de cada mundo
    ====================================================================== */
 .cortina[data-para="rincon"] {
@@ -2145,4 +2442,18 @@
     text-shadow:
         0 0 16px #3fe6ff,
         0 0 40px #ff3fa4;
+}
+
+.cortina[data-para="ascensor-de-anomalias"] {
+    --f-titulo: "Bungee", sans-serif;
+    background: linear-gradient(
+            90deg,
+            transparent calc(50% - 5px),
+            #120c08 calc(50% - 5px) calc(50% + 5px),
+            transparent calc(50% + 5px)
+        ),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0 4px, transparent 4px 140px),
+        linear-gradient(180deg, #8d867a, #4a453c);
+    color: #ffc24a;
+    text-shadow: 0 4px 0 #4d0f0b;
 }

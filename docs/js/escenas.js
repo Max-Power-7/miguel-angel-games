@@ -81,6 +81,8 @@ window.ESCENAS = (() => {
     /** Lo que va sobre las cajas en cada mundo (capa `.pantalla`): por ahora, el texto de la cámara VHS. */
     const CAPAS = {
         "nivel-cero": `<div class="vhs"><span class="vhs__play">▶ PLAY</span><span class="vhs__sp">SP</span><span class="vhs__hora" id="vhs-hora"></span></div>`,
+        // El indicador de piso baja del 15 a la planta baja; la tira de números la mueve el CSS.
+        "ascensor-de-anomalias": `<div class="indicador"><span class="indicador__flecha">▼</span><span class="indicador__visor"><span class="indicador__tira">${Array.from({ length: 16 }, (_, i) => `<b>${15 - i || "PB"}</b>`).join("")}</span></span></div>`,
     };
 
     // ---------- Tank Sniper: campo de batalla visto desde la loma ----------
@@ -302,6 +304,27 @@ window.ESCENAS = (() => {
         </svg>`
     );
 
+    // ---------- Ascensor de Anomalías: el pasillo visto desde la cabina, entre las dos hojas de la puerta ----------
+    const ascensor = svg(`
+        <rect class="a-pared" x="0" y="0" width="1600" height="900"/>
+        <polygon class="a-techo" points="0,0 1600,0 960,330 640,330"/>
+        <polygon class="a-suelo" points="0,900 1600,900 960,560 640,560"/>
+        <rect class="a-fondo" x="640" y="330" width="320" height="230"/>
+        ${repetir(9, (i) => `<line class="a-junta" x1="${i * 200}" y1="900" x2="${640 + i * 40}" y2="560"/>`)}
+        ${repetir(5, (i) => {
+            const k = 1 - 0.62 ** i;
+            return `<path class="a-junta" d="M${640 * k} ${330 * k} V${900 - 340 * k} H${1600 - 640 * k} V${330 * k}"/>`;
+        })}
+        <polygon class="a-lampara" points="700,120 900,120 860,190 740,190"/>
+        <g class="a-visita" transform="translate(300 800)">
+            <path d="M-26 0 L-18 -120 Q-34 -210 0 -214 Q34 -210 18 -120 L26 0 Z"/>
+            <path class="a-brazo" d="M-24 -196 Q-52 -110 -40 -18 M24 -196 Q52 -110 40 -18"/>
+            <g class="a-cabeza"><ellipse cx="0" cy="-246" rx="24" ry="32"/><circle class="a-ojo" cx="-9" cy="-250" r="4"/><circle class="a-ojo" cx="9" cy="-250" r="4"/><path class="a-sonrisa" d="M-14 -234 Q0 -220 14 -234"/></g>
+        </g>
+        <g class="a-hoja a-hoja--izq"><rect x="-800" y="0" width="860" height="900"/>${repetir(5, (i) => `<line x1="${-740 + i * 180}" y1="0" x2="${-740 + i * 180}" y2="900"/>`)}<rect class="a-goma" x="50" y="0" width="14" height="900"/></g>
+        <g class="a-hoja a-hoja--der"><rect x="1540" y="0" width="860" height="900"/>${repetir(5, (i) => `<line x1="${1620 + i * 180}" y1="0" x2="${1620 + i * 180}" y2="900"/>`)}<rect class="a-goma" x="1536" y="0" width="14" height="900"/></g>
+    `);
+
     /** Escenas por mundo (el id es el de juegos.js; `rincon` es la portada). */
     const ESCENAS = {
         rincon,
@@ -313,6 +336,7 @@ window.ESCENAS = (() => {
         "cancha-brava": canchaBrava,
         "fronteras-del-eco": fronterasDelEco,
         "pulso-cubico": pulsoCubico,
+        "ascensor-de-anomalias": ascensor,
     };
 
     let reloj = null;

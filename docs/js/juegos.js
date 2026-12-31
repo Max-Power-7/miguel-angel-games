@@ -257,4 +257,44 @@ window.JUEGOS = [
         ],
         descarga: "https://github.com/Max-Power-7/pulso-cubico-descargas/releases/latest/download/PulsoCubico.exe",
     },
+    {
+        id: "ascensor-de-anomalias",
+        nombre: "Ascensor de Anomalías",
+        genero: "Terror · Primera persona 3D",
+        version: "0.2.1",
+        color: "#ff5a4a",
+        entrada: "¡CIERRA LA PUERTA!",
+        frases: [
+            "Míralo bien antes de dejarlo subir: ¿es humano?",
+            "Si agarran la puerta, ¡pulsa el botón rojo sin parar!",
+            "El flash hace temblar a las anomalías disfrazadas.",
+        ],
+        resumen:
+            "Manejas un ascensor que baja quince pisos. En cada uno se abren las puertas y viene gente caminando: algunos son sobrevivientes y otros solo se parecen. Escanéalos, salva a los de verdad y cierra a tiempo.",
+        destacados: [
+            "15 pisos distintos, del cuarto de máquinas a la SALIDA",
+            "5 tipos de anomalía: el Estirado, la Reptante, los Unidos, el Bocón y la del Techo",
+            "Escáner, flash, linterna, tablet de cámaras y un bate con púas",
+            "Juega solo o en red con hasta 3 amigos",
+        ],
+        nota: "Tiene sangre, monstruos y sustos.",
+        capturas: [
+            { src: "img/juegos/ascensor-de-anomalias/titulo.jpg", texto: "La pantalla de título" },
+            {
+                src: "img/juegos/ascensor-de-anomalias/escaner.jpg",
+                texto: "Escaneando a alguien en el piso del hospital",
+            },
+            {
+                src: "img/juegos/ascensor-de-anomalias/refugio.jpg",
+                texto: "Los sobrevivientes a salvo en el refugio del ascensor",
+            },
+            { src: "img/juegos/ascensor-de-anomalias/botones.jpg", texto: "Los botones: flash, cerrar y escotilla" },
+            {
+                src: "img/juegos/ascensor-de-anomalias/piso-rojo.jpg",
+                texto: "El piso 14: «Tengo la cantidad normal de dientes»",
+            },
+        ],
+        descarga:
+            "https://github.com/Max-Power-7/ascensor-de-anomalias-descargas/releases/latest/download/AscensorDeAnomalias.exe",
+    },
 ];

@@ -150,6 +150,20 @@ window.SONIDOS = (() => {
                 );
             },
         },
+        // Ascensor de Anomalías: relé al pasar, botón de piso con su «ding» y las hojas que se cierran al descargar.
+        "ascensor-de-anomalias": {
+            encima: (t, d) => I.ruido(t, d, { tipo: "bandpass", f: 2600, q: 6, v: 0.09, d: 0.03 }),
+            clic: (t, d, tipo, i) => {
+                I.tambor(t, d, { f: 90, v: 0.25, d: 0.08 });
+                I.campana(t + 0.04, d, { f: nota(74, i), v: 0.11, d: 0.7 });
+            },
+            descarga: (t, d) => {
+                I.campana(t, d, { midi: 79, v: 0.13, d: 0.8 });
+                I.campana(t + 0.28, d, { midi: 75, v: 0.13, d: 1.1 });
+                I.ruido(t + 0.4, d, { tipo: "lowpass", f: 700, v: 0.16, d: 0.6 });
+                I.tambor(t + 1, d, { f: 60, v: 0.5, d: 0.4 });
+            },
+        },
     };
 
     /** Devuelve el perfil de la vista actual, o el del rincón si no hay uno propio. */

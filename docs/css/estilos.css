@@ -951,10 +951,17 @@ a {
 :root[data-vista="legiones-de-oro"] .disfraz--legiones-de-oro,
 :root[data-vista="cancha-brava"] .disfraz--cancha-brava,
 :root[data-vista="fronteras-del-eco"] .disfraz--fronteras-del-eco,
-:root[data-vista="pulso-cubico"] .disfraz--pulso-cubico {
+:root[data-vista="pulso-cubico"] .disfraz--pulso-cubico,
+:root[data-vista="ascensor-de-anomalias"] .disfraz--ascensor-de-anomalias {
     display: inline;
 }
 
+.disfraz__gorra {
+    fill: #b3261e;
+}
+.disfraz__boton-piso {
+    fill: #ffc24a;
+}
 .disfraz__lapiz {
     fill: #ffd23f;
 }
