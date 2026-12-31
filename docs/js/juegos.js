@@ -46,7 +46,7 @@ window.JUEGOS = [
         id: "tank-sniper",
         nombre: "Tank Sniper",
         genero: "Tanques · Francotirador 3D",
-        version: "0.6.1",
+        version: "0.7.0",
         color: "#f29a4a",
         entrada: "¡FUEGO!",
         frases: [
@@ -60,7 +60,7 @@ window.JUEGOS = [
             "Campaña de 8 misiones, cada una con su hora del día y su clima",
             "Mira de hasta 16 aumentos con visión térmica",
             "Aliados que pelean a tu lado: torres, trincheras y tanques",
-            "Modo Supervivencia con oleadas sin fin y récord",
+            "Modo Supervivencia con oleadas sin fin, y cooperativo en red para dos",
         ],
         nota: null,
         capturas: [
@@ -106,7 +106,7 @@ window.JUEGOS = [
         id: "furia-de-palitos",
         nombre: "Furia de Palitos",
         genero: "Peleas arcade 2D",
-        version: "0.16.1",
+        version: "0.16.2",
         color: "#ff5468",
         entrada: "¡PELEA!",
         frases: [
@@ -137,7 +137,7 @@ window.JUEGOS = [
         id: "legiones-de-oro",
         nombre: "Legiones de Oro",
         genero: "Estrategia arcade 2D",
-        version: "0.12.0",
+        version: "0.13.0",
         color: "#ffc23d",
         entrada: "¡A LA CARGA!",
         frases: [
@@ -167,7 +167,7 @@ window.JUEGOS = [
         id: "cancha-brava",
         nombre: "Cancha Brava",
         genero: "Fútbol de arena · Tercera persona 3D",
-        version: "0.3.2",
+        version: "0.10.0",
         color: "#5ef08f",
         entrada: "¡PITAZO INICIAL!",
         frases: [
@@ -181,7 +181,7 @@ window.JUEGOS = [
             "Tiro con barra de potencia, efecto y línea de trayectoria con la física real",
             "Pases rasos o por alto, tres regates y barridas",
             "Ataja tú: cambia a arquero cuando quieras y estírate a los costados",
-            "Arena sin pausas o reglas clásicas, con tres dificultades",
+            "Arena sin pausas o reglas clásicas, contra la CPU o en red con amigos",
         ],
         nota: "Equipos, estadio y patrocinadores inventados: no usa clubes ni futbolistas reales.",
         capturas: [
