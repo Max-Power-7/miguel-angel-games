@@ -694,6 +694,11 @@ a {
     box-shadow: none;
 }
 
+/* Sin esta regla, el display del botón le ganaría al atributo hidden. */
+.boton-principal[hidden] {
+    display: none;
+}
+
 .boton-principal[aria-disabled="true"] {
     opacity: 0.5;
     cursor: not-allowed;

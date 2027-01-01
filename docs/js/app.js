@@ -183,7 +183,7 @@
         window.scrollTo({ top: 0, behavior: sinMovimiento ? "auto" : "smooth" });
     }
 
-    /** Ficha de un juego: textos, destacados y botón de descarga. */
+    /** Ficha de un juego: textos, destacados y botones de descarga (el de Android, solo si el juego tiene APK). */
     function llenarFichaJuego(juego) {
         $("ficha-nombre").textContent = juego.nombre;
         $("ficha-version").textContent = `v${juego.version}`;
@@ -205,6 +205,23 @@
             descarga.textContent = "Descargar";
             $("ficha-aviso").textContent = "Muy pronto";
         }
+
+        mostrarAndroid(juego.android);
+    }
+
+    /**
+     * Muestra el botón de Android con su dirección o lo oculta.
+     * @param {string} [direccion] APK del juego; sin ella el botón desaparece.
+     */
+    function mostrarAndroid(direccion) {
+        const android = $("ficha-android");
+        android.hidden = !direccion;
+        if (direccion) {
+            android.href = direccion;
+            android.textContent = "⬇ Descargar para Android";
+        } else {
+            android.removeAttribute("href");
+        }
     }
 
     /** Ficha del rincón: bienvenida, lista de juegos terminados y el botón del dado. */
@@ -224,6 +241,7 @@
         boton.href = "#";
         boton.removeAttribute("aria-disabled");
         boton.textContent = r.botonAzar;
+        mostrarAndroid();
         $("ficha-aviso").textContent = "";
     }
 
@@ -461,6 +479,9 @@
                 evento.preventDefault();
             }
         });
+
+        // Botón de Android: mismo festejo que el de Windows.
+        $("ficha-android").addEventListener("click", () => SONIDOS.descarga());
 
         // Ventanas: se abren desde la barra y se cierran con el botón, con Esc o tocando afuera.
         document.querySelectorAll("[data-abrir]").forEach((boton) => {

@@ -7,7 +7,8 @@
  * - `capturas`: imágenes de `img/juegos/<id>/`, la primera es la portada; salen de `npm run capturas`;
  * - `entrada`: texto grande de la cortina al entrar a su mundo (por ejemplo «¡FUEGO!»).
  * - `frases`: lo que dice Bit, el robot ayudante, en la vista del juego (sin inventar datos: todo sale del README).
- * - `descarga`: dirección del instalador o `null` mientras no haya una descarga pública.
+ * - `descarga`: dirección del ejecutable de Windows o `null` mientras no haya una descarga pública;
+ * - `android` (opcional): dirección del APK. Solo si existe, la ficha muestra el botón de Android.
  *
  * Los datos salieron del README de cada juego; al publicar una versión nueva, actualizar `version` y `destacados`.
  */
@@ -16,7 +17,7 @@ window.JUEGOS = [
         id: "nivel-cero",
         nombre: "Nivel Cero",
         genero: "Terror · Primera persona 3D",
-        version: "0.28.6",
+        version: "0.32.0",
         color: "#e3c95a",
         entrada: "▶ PLAY",
         frases: [
@@ -41,6 +42,7 @@ window.JUEGOS = [
             { src: "img/juegos/nivel-cero/poolrooms.jpg", texto: "Los Poolrooms y su túnel de salida" },
         ],
         descarga: "https://github.com/Max-Power-7/nivel-cero-descargas/releases/latest/download/NivelCero.exe",
+        android: "https://github.com/Max-Power-7/nivel-cero-descargas/releases/latest/download/NivelCero.apk",
     },
     {
         id: "tank-sniper",
