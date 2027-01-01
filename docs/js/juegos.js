@@ -78,21 +78,21 @@ window.JUEGOS = [
         id: "guerra-ferrosa",
         nombre: "Vigías: Guerra Ferrosa",
         genero: "Shooter · Primera persona 3D",
-        version: "0.40.1",
+        version: "0.74.0",
         color: "#ff7a2f",
         entrada: "¡ALERTA, VIGÍA!",
         frases: [
             "Busca el núcleo naranja de las criaturas de chatarra.",
             "Atúrdelas y jala la palanca de su núcleo.",
-            "Ciudad Bastión cuenta contigo.",
+            "Ciudad Bastión cuenta contigo… ¿o prefieres jugar con la Colmena?",
         ],
         resumen:
-            "Eres un Vigía y defiendes Ciudad Bastión de la Colmena Ferrosa: miles de criaturas de chatarra con un núcleo naranja. Atúrdelas y jala la palanca de su núcleo para destruirlas.",
+            "Eres un Vigía y defiendes Ciudad Bastión de la Colmena Ferrosa: miles de criaturas de chatarra con un núcleo naranja. Atúrdelas y jala la palanca de su núcleo para destruirlas. O cambia de bando y juega con la Colmena.",
         destacados: [
-            "Hordas de hasta 2000 criaturas en la ciudad",
-            "Titanes gigantes de 15 metros y el helicóptero Halcón",
-            "Modo Asalto a la Colmena contra la Torre Núcleo",
-            "Cooperativo en red de 1 a 5 jugadores",
+            "Modo historia con 8 misiones para jugar",
+            "Titanes, helicópteros, aviones y hordas de hasta 2000 criaturas",
+            "La Recta final: una batalla con armas futuristas y unidades nuevas",
+            "En red hasta 5 jugadores, en equipo o en bandos contrarios",
         ],
         nota: null,
         capturas: [
