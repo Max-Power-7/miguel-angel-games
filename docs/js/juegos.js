@@ -78,7 +78,7 @@ window.JUEGOS = [
         id: "guerra-ferrosa",
         nombre: "Vigías: Guerra Ferrosa",
         genero: "Shooter · Primera persona 3D",
-        version: "0.74.0",
+        version: "0.74.1",
         color: "#ff7a2f",
         entrada: "¡ALERTA, VIGÍA!",
         frases: [
@@ -108,7 +108,7 @@ window.JUEGOS = [
         id: "furia-de-palitos",
         nombre: "Furia de Palitos",
         genero: "Peleas arcade 2D",
-        version: "0.16.2",
+        version: "0.16.3",
         color: "#ff5468",
         entrada: "¡PELEA!",
         frases: [
@@ -139,7 +139,7 @@ window.JUEGOS = [
         id: "legiones-de-oro",
         nombre: "Legiones de Oro",
         genero: "Estrategia arcade 2D",
-        version: "0.13.0",
+        version: "0.13.1",
         color: "#ffc23d",
         entrada: "¡A LA CARGA!",
         frases: [
@@ -169,7 +169,7 @@ window.JUEGOS = [
         id: "cancha-brava",
         nombre: "Cancha Brava",
         genero: "Fútbol de arena · Tercera persona 3D",
-        version: "0.10.0",
+        version: "0.10.1",
         color: "#5ef08f",
         entrada: "¡PITAZO INICIAL!",
         frases: [
@@ -233,7 +233,7 @@ window.JUEGOS = [
         id: "pulso-cubico",
         nombre: "Pulso Cúbico",
         genero: "Plataformas rítmicas · 2D",
-        version: "0.1.2",
+        version: "0.1.3",
         color: "#3fe6ff",
         entrada: "3… 2… 1… ¡PULSO!",
         frases: [
